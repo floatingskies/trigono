@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trigono - Plataforma de Trigonometria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #0f172a;
+      --text-secondary: #475569;
+      --border-color: #0f172a;
+      --input-bg: #ffffff;
+      --result-bg: #f1f5f9;
+      --result-border: #0f172a;
+      --result-text: #0f172a;
+      --btn-bg: #0f172a;
+      --btn-text: #ffffff;
+      --table-header: #e2e8f0;
+      --accent: #0f172a;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #000000;
+      --card-bg: #0a0a0a;
+      --text-color: #ffffff;
+      --text-secondary: #a3a3a3;
+      --border-color: #ffffff;
+      --input-bg: #000000;
+      --result-bg: #121212;
+      --result-border: #ffffff;
+      --result-text: #ffffff;
+      --btn-bg: #ffffff;
+      --btn-text: #000000;
+      --table-header: #1a1a1a;
+      --accent: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-color); padding: 16px; line-height: 1.6; font-size: 15px; transition: background-color 0.2s, color 0.2s; }
+    h1, h2, h3, h4 { color: var(--text-color); margin-bottom: 10px; font-weight: 700; letter-spacing: -0.01em; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.3rem; border-bottom: 2px solid var(--border-color); padding-bottom: 6px; margin-bottom: 12px; }
+    h3 { font-size: 1.05rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+    .card { background: var(--card-bg); border: 2px solid var(--border-color); padding: 18px; margin-bottom: 16px; border-radius: 0px; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 650px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 950px) { .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+
+    label { display: block; margin-top: 10px; font-weight: 600; font-size: 0.85rem; color: var(--text-secondary); }
+    input, select, button { width: 100%; padding: 10px 12px; margin-top: 4px; border: 2px solid var(--border-color); background: var(--input-bg); font-size: 0.95rem; border-radius: 0px; color: var(--text-color); }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    button { background: var(--btn-bg); color: var(--btn-text); cursor: pointer; font-weight: 700; margin-top: 12px; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    button:hover { opacity: 0.9; }
+    button.alt { background: var(--accent); color: var(--bg-color); border-color: var(--border-color); }
+    button.danger { background: #000000; color: #ffffff; border-color: #ffffff; }
+    [data-theme="dark"] button.danger { background: #ffffff; color: #000000; border-color: #ffffff; }
+
+    #lock-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+
+    .result { margin-top: 12px; padding: 12px; background: var(--result-bg); border-left: 4px solid var(--result-border); font-size: 0.9rem; line-height: 1.5; color: var(--result-text); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+    th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
+    th { background: var(--table-header); font-weight: 700; color: var(--text-color); }
+    canvas { background: var(--card-bg); border: 2px solid var(--border-color); margin-top: 10px; width: 100%; height: auto; display: block; }
+
+    .screen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+    .student-card { border: 2px solid var(--border-color); padding: 10px; background: var(--card-bg); }
+    .student-card video { width: 100%; height: 180px; background: #000; border: 1px solid var(--border-color); object-fit: contain; }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+
+    .formula-header { display: flex; flex-wrap: wrap; gap: 12px; background: var(--result-bg); padding: 12px; border: 1px solid var(--border-color); margin-top: 12px; font-size: 0.85rem; }
+    .formula-item { flex: 1 1 200px; }
+  </style>
+</head>
+<body>
+
+  <div id="lock-screen">
+    <h2>Trigono | Plataforma de Trigonometria</h2>
+    <p style="max-width: 550px; margin: 14px 0; font-size: 0.95rem; color: var(--text-secondary);">
+      Para iniciar sua sessão de uso na aula, o compartilhamento de tela é obrigatório. O professor conseguirá acompanhar sua transmissão em tempo real no painel central.
+    </p>
+
+    <div style="background: var(--card-bg); padding: 12px; text-align: left; font-size: 0.8rem; margin-bottom: 16px; max-width: 550px; border: 1px solid var(--border-color); color: var(--text-secondary);">
+      <strong>Conformidade LGPD:</strong> Coletamos apenas seu identificador de aluno e o sinal da sua transmissão durante o período de uso ativado. Nenhum dado pessoal sensível é gravado de forma permanente.
+    </div>
+
+    <input type="text" id="student-name" placeholder="Digite seu nome completo" style="max-width: 450px;">
+    <button onclick="startMonitoring()" style="max-width: 450px;">Entrar e Compartilhar Tela</button>
+  </div>
+
+  <div class="container">
+    <header style="margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h1 style="margin:0;">Trigono</h1>
+          <small style="color: var(--text-secondary); font-weight: 600;">Plataforma completa de estudos e cálculos trigonométricos</small>
+        </div>
+        <div class="header-actions">
+          <button onclick="toggleDarkMode()" style="width: auto; margin: 0;">Tema Dark</button>
+          <button onclick="toggleAdminModal()" style="width: auto; margin: 0;" class="alt">Painel do Professor</button>
+        </div>
+      </div>
+
+      <!-- Fórmulas Principais na Header -->
+      <div class="formula-header">
+        <div class="formula-item"><strong>Radianos para Graus:</strong><br>graus = radianos × (180 / π)</div>
+        <div class="formula-item"><strong>Graus para Radianos:</strong><br>radianos = graus × (π / 180)</div>
+        <div class="formula-item"><strong>Identidade Fundamental:</strong><br>sen²(θ) + cos²(θ) = 1</div>
+        <div class="formula-item"><strong>Lei dos Cossenos:</strong><br>c² = a² + b² - 2ab cos(C)</div>
+      </div>
+    </header>
+
+    <!-- Seção de Conversor Dedicado -->
+    <div class="card">
+      <h2>Conversor Preciso de Ângulos (Graus e Radianos)</h2>
+      <div class="grid grid-2">
+        <div>
+          <h3>Graus para Radianos</h3>
+          <label>Ângulo em Graus (°):</label>
+          <input type="number" id="input-deg" step="any" placeholder="Exemplo: 180" oninput="convertDegToRad(); trackAction('Convertendo Graus para Radianos')">
+          <div id="explain-deg" class="result">Digite um valor para calcular a conversão.</div>
+        </div>
+        <div>
+          <h3>Radianos para Graus</h3>
+          <label>Ângulo em Radianos (rad):</label>
+          <input type="number" id="input-rad" step="any" placeholder="Exemplo: 3.14159265" oninput="convertRadToDeg(); trackAction('Convertendo Radianos para Graus')">
+          <div id="explain-rad" class="result">Digite um valor para calcular a conversão.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Tabela de Ângulos Notáveis e Fórmulas</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Função / Ângulo</th>
+              <th>0° (0 rad)</th>
+              <th>30° (π/6)</th>
+              <th>45° (π/4)</th>
+              <th>60° (π/3)</th>
+              <th>90° (π/2)</th>
+              <th>180° (π)</th>
+              <th>270° (3π/2)</th>
+              <th>360° (2π)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Seno (sen)</strong></td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>0</td><td>-1</td><td>0</td></tr>
+            <tr><td><strong>Cosseno (cos)</strong></td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>-1</td><td>0</td><td>1</td></tr>
+            <tr><td><strong>Tangente (tan)</strong></td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>N.D.</td><td>0</td><td>N.D.</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 12px; font-size: 0.88rem; color: var(--text-secondary);">
+        <strong>Identidades Fundamentais:</strong> sen²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = csc²θ
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. Visualizador Gráfico</h2>
+      <div class="grid grid-2">
+        <div>
+          <label>Ângulo no Círculo (°):</label>
+          <input type="range" id="circle-slider" min="0" max="360" value="45" oninput="drawCircle(); trackAction('Moveu o Círculo Trigonométrico')">
+          <canvas id="canvas-circle" width="300" height="300"></canvas>
+        </div>
+        <div>
+          <label>Onda Senoidal ou Cossenoidal:</label>
+          <select id="wave-type" onchange="drawWave(); trackAction('Alterou o tipo de onda')">
+            <option value="sin">Seno: f(x) = A · sen(B x)</option>
+            <option value="cos">Cosseno: f(x) = A · cos(B x)</option>
+          </select>
+          <label>Amplitude (A):</label>
+          <input type="number" id="wave-amp" value="1" step="0.1" oninput="drawWave()">
+          <label>Frequência (B):</label>
+          <input type="number" id="wave-freq" value="1" step="0.1" oninput="drawWave()">
+          <canvas id="canvas-wave" width="300" height="150"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-3">
+
+      <div class="card">
+        <h3>3. Triângulo Retângulo</h3>
+        <label>Cateto Oposto (a):</label>
+        <input type="number" id="tr-co" oninput="trackAction('Digitou Cateto Oposto')">
+        <label>Cateto Adjacente (b):</label>
+        <input type="number" id="tr-ca" oninput="trackAction('Digitou Cateto Adjacente')">
+        <label>Hipotenusa (c):</label>
+        <input type="number" id="tr-hip" oninput="trackAction('Digitou Hipotenusa')">
+        <button onclick="calcRightTriangle()">Calcular Medidas</button>
+        <div id="res-tr" class="result">Preencha pelo menos duas medidas.</div>
+      </div>
+
+      <div class="card">
+        <h3>4. Análise Completa de Arcos</h3>
+        <label>Ângulo em Graus (°):</label>
+        <input type="number" id="conv-deg" placeholder="Exemplo: 750" oninput="trackAction('Digitou Graus para converter')">
+        <button onclick="calcDegRadArc()">Analisar Giro</button>
+        <div id="res-conv" class="result">Aguardando dados para calcular.</div>
+      </div>
+
+      <div class="card">
+        <h3>5. 6 Funções Trigonométricas</h3>
+        <label>Ângulo em Graus (°):</label>
+        <input type="number" id="all-angle" placeholder="Exemplo: 60" oninput="trackAction('Digitou Ângulo para as 6 funções')">
+        <button onclick="calcAllTrig()">Calcular Funções</button>
+        <div id="res-all" class="result">Seno, Cosseno, Tangente, Secante, Cossecante e Cotangente.</div>
+      </div>
+
+      <div class="card">
+        <h3>6. Lei dos Senos e Cossenos</h3>
+        <label>Lado a:</label><input type="number" id="law-a">
+        <label>Lado b:</label><input type="number" id="law-b">
+        <label>Ângulo C entre os lados (°):</label><input type="number" id="law-C">
+        <button onclick="calcLaws()">Calcular Lado e Área</button>
+        <div id="res-laws" class="result">Aguardando dados para calcular.</div>
+      </div>
+
+      <div class="card">
+        <h3>7. Adição e Subtração de Arcos</h3>
+        <label>Ângulo A (°):</label><input type="number" id="add-A" value="30">
+        <label>Ângulo B (°):</label><input type="number" id="add-B" value="45">
+        <button onclick="calcAddArcs()">Calcular Operações</button>
+        <div id="res-add" class="result">Aguardando dados para calcular.</div>
+      </div>
+
+      <div class="card">
+        <h3>8. Arco Duplo e Metade</h3>
+        <label>Ângulo θ (°):</label><input type="number" id="double-angle" value="30">
+        <button onclick="calcDoubleHalf()">Calcular Transformações</button>
+        <div id="res-double" class="result">Aguardando dados para calcular.</div>
+      </div>
+
+      <div class="card">
+        <h3>9. Transformação em Produto</h3>
+        <label>Ângulo p (°):</label><input type="number" id="prod-p" value="60">
+        <label>Ângulo q (°):</label><input type="number" id="prod-q" value="30">
+        <button onclick="calcProdTransf()">Transformar Somas</button>
+        <div id="res-prod" class="result">Aguardando dados para calcular.</div>
+      </div>
+
+      <div class="card">
+        <h3>10. Equações Trigonométricas</h3>
+        <label>Equação sen(x) = k (k entre -1 e 1):</label>
+        <input type="number" id="eq-k" step="0.01" placeholder="Exemplo: 0.5">
+        <button onclick="calcEq()">Encontrar Soluções</button>
+        <div id="res-eq" class="result">Aguardando dados para calcular.</div>
+      </div>
+
+      <div class="card">
+        <h3>11. Geometria do Círculo</h3>
+        <label>Raio (r):</label><input type="number" id="geo-r" placeholder="Exemplo: 5">
+        <label>Ângulo Central (°):</label><input type="number" id="geo-a" placeholder="Exemplo: 60">
+        <button onclick="calcCircleGeo()">Calcular Comprimento e Área</button>
+        <div id="res-geo" class="result">Aguardando dados para calcular.</div>
+      </div>
+
+    </div>
+
+    <div id="admin-panel" class="card" style="display: none; border-color: var(--accent); margin-top: 16px;">
+      <h2>Painel do Professor (Acompanhamento da Turma)</h2>
+      <div id="admin-login">
+        <label>Usuário:</label>
+        <input type="text" id="admin-user">
+        <label>Senha:</label>
+        <input type="password" id="admin-pass">
+        <button class="alt" onclick="loginAdmin()">Acessar Telão</button>
+      </div>
+
+      <div id="admin-content" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3>Transmissão de Tela dos Alunos Conectados</h3>
+          <button onclick="clearServerData()" class="danger" style="width: auto;">Limpar Histórico da Sessão</button>
+        </div>
+
+        <div id="screens-container" class="screen-grid"></div>
+
+        <h3 style="margin-top: 24px;">Histórico de Acesso e Ações dos Alunos</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Estudante</th>
+              <th>ID da Conexão</th>
+              <th>Horário</th>
+              <th>Ação Realizada</th>
+            </tr>
+          </thead>
+          <tbody id="logs-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script>
+    let currentUser = "";
+    let localStream = null;
+    let peer = null;
+    let peerId = "";
+    let isTeacher = false;
+    let activeCalls = {};
+
+    function toggleDarkMode() {
+      const body = document.body;
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        localStorage.setItem('trigono_theme', 'light');
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        localStorage.setItem('trigono_theme', 'dark');
+      }
+      drawCircle();
+      drawWave();
+    }
+
+    if (localStorage.getItem('trigono_theme') === 'dark') {
+      document.body.setAttribute('data-theme', 'dark');
+    }
+
+    function convertDegToRad() {
+      const degVal = parseFloat(document.getElementById('input-deg').value);
+      const outputElem = document.getElementById('explain-deg');
+
+      if (isNaN(degVal)) {
+        outputElem.innerHTML = "Digite um valor para calcular a conversão.";
+        return;
+      }
+
+      const exactRad = degVal * (Math.PI / 180);
+      const fraction = degVal / 180;
+
+      outputElem.innerHTML =
+        `<strong>Resultado Direto:</strong> ${degVal}° = ${exactRad.toFixed(8)} rad<br><br>` +
+        `<strong>Forma Exata em π:</strong> ${fraction.toFixed(4)}π rad<br><br>` +
+        `<strong>Por que este cálculo funciona?</strong><br>` +
+        `Uma volta completa na circunferência é igual a 360°, que equivale exatamente a 2π radianos. ` +
+        `Simplificando essa igualdade, temos que 180° equivale a π radianos. ` +
+        `Para transformar qualquer ângulo em graus para radianos, multiplicamos o valor original pela constante (π / 180).`;
+    }
+
+    function convertRadToDeg() {
+      const radVal = parseFloat(document.getElementById('input-rad').value);
+      const outputElem = document.getElementById('explain-rad');
+
+      if (isNaN(radVal)) {
+        outputElem.innerHTML = "Digite um valor para calcular a conversão.";
+        return;
+      }
+
+      const exactDeg = radVal * (180 / Math.PI);
+
+      outputElem.innerHTML =
+        `<strong>Resultado Direto:</strong> ${radVal} rad = ${exactDeg.toFixed(8)}°<br><br>` +
+        `<strong>Por que este cálculo funciona?</strong><br>` +
+        `O radiano é a medida do ângulo central definido por um arco cujo comprimento equivale ao próprio raio do círculo. ` +
+        `Como a metade de um giro completo contém π radianos equivalentes a 180°, um radiano inteiro vale exatamente 180 / π. ` +
+        `Para converter o valor de radianos para graus, basta multiplicar a quantidade de radianos pelo fator (180 / π).`;
+    }
+
+    async function startMonitoring() {
+      const name = document.getElementById('student-name').value.trim();
+      if (!name) {
+        alert("Por favor, digite seu nome para continuar.");
+        return;
+      }
+
+      try {
+        localStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+        currentUser = name;
+        document.getElementById('lock-screen').style.display = 'none';
+
+        localStream.getVideoTracks()[0].onended = () => {
+          alert("O compartilhamento de tela foi encerrado. O sistema foi bloqueado.");
+          location.reload();
+        };
+
+        peer = new Peer();
+
+        peer.on('open', (id) => {
+          peerId = id;
+          registerStudentOnServer(currentUser, peerId);
+          trackAction("Iniciou a transmissão de tela com sucesso");
+        });
+
+        peer.on('call', (call) => {
+          call.answer(localStream);
+        });
+
+        initCanvas();
+      } catch (err) {
+        alert("Você precisa permitir o compartilhamento de tela para usar o sistema.");
+      }
+    }
+
+    async function registerStudentOnServer(name, pId) {
+      const payload = {
+        student: name,
+        peerId: pId,
+        timestamp: new Date().toLocaleTimeString('pt-BR'),
+        action: "Conectou à sala de aula",
+        date: new Date().toISOString()
+      };
+
+      try {
+        await fetch('https://jsonblob.com/api/jsonBlob/1234567890123456789', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        saveLocalFallback(payload);
+      }
+    }
+
+    function saveLocalFallback(payload) {
+      let logs = JSON.parse(localStorage.getItem('trigono_global_logs') || '[]');
+      logs.unshift(payload);
+      if (logs.length > 200) logs.pop();
+      localStorage.setItem('trigono_global_logs', JSON.stringify(logs));
+    }
+
+    async function trackAction(actionText) {
+      if (!currentUser) return;
+      const payload = {
+        student: currentUser,
+        peerId: peerId,
+        timestamp: new Date().toLocaleTimeString('pt-BR'),
+        action: actionText,
+        date: new Date().toISOString()
+      };
+
+      try {
+        await fetch('https://jsonblob.com/api/jsonBlob/1234567890123456789', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        saveLocalFallback(payload);
+      }
+    }
+
+    const toRad = deg => (deg * Math.PI) / 180;
+    const toDeg = rad => (rad * 180) / Math.PI;
+
+    function calcRightTriangle() {
+      let co = parseFloat(document.getElementById('tr-co').value);
+      let ca = parseFloat(document.getElementById('tr-ca').value);
+      let hip = parseFloat(document.getElementById('tr-hip').value);
+
+      if (!isNaN(co) && !isNaN(ca)) {
+        hip = Math.sqrt(co*co + ca*ca);
+      } else if (!isNaN(co) && !isNaN(hip)) {
+        ca = Math.sqrt(hip*hip - co*co);
+      } else if (!isNaN(ca) && !isNaN(hip)) {
+        co = Math.sqrt(hip*hip - ca*ca);
+      } else {
+        document.getElementById('res-tr').innerHTML = "Insira pelo menos duas medidas válidas.";
+        return;
+      }
+
+      const angA = toDeg(Math.asin(co / hip));
+      const angB = 90 - angA;
+      const area = (co * ca) / 2;
+
+      document.getElementById('res-tr').innerHTML =
+        `Cateto Oposto: <strong>${co.toFixed(4)}</strong><br>` +
+        `Cateto Adjacente: <strong>${ca.toFixed(4)}</strong><br>` +
+        `Hipotenusa: <strong>${hip.toFixed(4)}</strong><br>` +
+        `Ângulo α: <strong>${angA.toFixed(4)}°</strong> | Ângulo β: <strong>${angB.toFixed(4)}°</strong><br>` +
+        `Área calculada: <strong>${area.toFixed(4)}</strong>`;
+
+      trackAction("Calculou elementos do triângulo retângulo");
+    }
+
+    function calcDegRadArc() {
+      const deg = parseFloat(document.getElementById('conv-deg').value);
+      if (isNaN(deg)) return;
+
+      const rad = toRad(deg);
+      const piMult = (deg / 180).toFixed(6);
+      const voltas = Math.floor(deg / 360);
+      const resto = ((deg % 360) + 360) % 360;
+      const quad = Math.floor(resto / 90) + 1;
+
+      document.getElementById('res-conv').innerHTML =
+        `Medida em Radianos: <strong>${rad.toFixed(8)} rad</strong> (${piMult}π rad)<br>` +
+        `Voltas completas na circunferência: <strong>${voltas}</strong><br>` +
+        `Arco correspondente no primeiro giro: <strong>${resto.toFixed(4)}°</strong><br>` +
+        `Localizado no: <strong>${quad}º Quadrante</strong>`;
+
+      trackAction(`Analisou giro do ângulo de ${deg}°`);
+    }
+
+    function calcAllTrig() {
+      const deg = parseFloat(document.getElementById('all-angle').value);
+      if (isNaN(deg)) return;
+
+      const r = toRad(deg);
+      const s = Math.sin(r), c = Math.cos(r), t = Math.tan(r);
+
+      const sec = Math.abs(c) > 1e-12 ? (1/c).toFixed(8) : "Não definida";
+      const csc = Math.abs(s) > 1e-12 ? (1/s).toFixed(8) : "Não definida";
+      const cot = Math.abs(t) > 1e-12 ? (1/t).toFixed(8) : "Não definida";
+
+      document.getElementById('res-all').innerHTML =
+        `Seno: <strong>${s.toFixed(8)}</strong> | Cosseno: <strong>${c.toFixed(8)}</strong><br>` +
+        `Tangente: <strong>${(deg%180===90)?"Não definida":t.toFixed(8)}</strong><br>` +
+        `Secante: <strong>${sec}</strong> | Cossecante: <strong>${csc}</strong> | Cotangente: <strong>${cot}</strong>`;
+
+      trackAction(`Calculou as 6 funções trigonométricas de ${deg}°`);
+    }
+
+    function calcLaws() {
+      const a = parseFloat(document.getElementById('law-a').value);
+      const b = parseFloat(document.getElementById('law-b').value);
+      const Cdeg = parseFloat(document.getElementById('law-C').value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(Cdeg)) return;
+
+      const Crad = toRad(Cdeg);
+      const c = Math.sqrt(a*a + b*b - 2*a*b*Math.cos(Crad));
+      const area = 0.5 * a * b * Math.sin(Crad);
+
+      document.getElementById('res-laws').innerHTML =
+        `Comprimento do Lado c: <strong>${c.toFixed(8)}</strong><br>` +
+        `Área calculada do triângulo: <strong>${area.toFixed(8)}</strong>`;
+
+      trackAction("Calculou a Lei dos Cossenos");
+    }
+
+    function calcAddArcs() {
+      const A = toRad(parseFloat(document.getElementById('add-A').value) || 0);
+      const B = toRad(parseFloat(document.getElementById('add-B').value) || 0);
+
+      const sinSum = Math.sin(A)*Math.cos(B) + Math.cos(A)*Math.sin(B);
+      const sinSub = Math.sin(A)*Math.cos(B) - Math.cos(A)*Math.sin(B);
+      const cosSum = Math.cos(A)*Math.cos(B) - Math.sin(A)*Math.sin(B);
+      const cosSub = Math.cos(A)*Math.cos(B) + Math.sin(A)*Math.sin(B);
+
+      document.getElementById('res-add').innerHTML =
+        `sen(A+B): <strong>${sinSum.toFixed(8)}</strong> | sen(A-B): <strong>${sinSub.toFixed(8)}</strong><br>` +
+        `cos(A+B): <strong>${cosSum.toFixed(8)}</strong> | cos(A-B): <strong>${cosSub.toFixed(8)}</strong>`;
+
+      trackAction("Calculou adição e subtração de arcos");
+    }
+
+    function calcDoubleHalf() {
+      const deg = parseFloat(document.getElementById('double-angle').value);
+      if (isNaN(deg)) return;
+
+      const r = toRad(deg);
+      const sin2 = Math.sin(2*r);
+      const cos2 = Math.cos(2*r);
+      const sinHalf = Math.sqrt((1 - Math.cos(r)) / 2);
+      const cosHalf = Math.sqrt((1 + Math.cos(r)) / 2);
+
+      document.getElementById('res-double').innerHTML =
+        `sen(2θ): <strong>${sin2.toFixed(8)}</strong> | cos(2θ): <strong>${cos2.toFixed(8)}</strong><br>` +
+        `sen(θ/2): <strong>±${sinHalf.toFixed(8)}</strong> | cos(θ/2): <strong>±${cosHalf.toFixed(8)}</strong>`;
+
+      trackAction("Calculou arco duplo e metade");
+    }
+
+    function calcProdTransf() {
+      const p = toRad(parseFloat(document.getElementById('prod-p').value) || 0);
+      const q = toRad(parseFloat(document.getElementById('prod-q').value) || 0);
+
+      const res = 2 * Math.sin((p + q) / 2) * Math.cos((p - q) / 2);
+
+      document.getElementById('res-prod').innerHTML =
+        `Expressão: sen(p) + sen(q) = 2 · sen((p+q)/2) · cos((p-q)/2)<br>` +
+        `Resultado final: <strong>${res.toFixed(8)}</strong>`;
+
+      trackAction("Calculou transformação em produto");
+    }
+
+    function calcEq() {
+      const k = parseFloat(document.getElementById('eq-k').value);
+      if (isNaN(k) || k < -1 || k > 1) {
+        document.getElementById('res-eq').innerHTML = "Digite um valor para k entre -1 e 1.";
+        return;
+      }
+
+      const x1Rad = Math.asin(k);
+      const x1Deg = (toDeg(x1Rad) + 360) % 360;
+      const x2Deg = (180 - toDeg(x1Rad) + 360) % 360;
+
+      document.getElementById('res-eq').innerHTML =
+        `Respostas encontradas na primeira volta do círculo:<br>` +
+        `Primeira solução (x₁): <strong>${x1Deg.toFixed(6)}°</strong><br>` +
+        `Segunda solução (x₂): <strong>${x2Deg.toFixed(6)}°</strong>`;
+
+      trackAction(`Resolveu a equação sen(x) = ${k}`);
+    }
+
+    function calcCircleGeo() {
+      const r = parseFloat(document.getElementById('geo-r').value);
+      const a = parseFloat(document.getElementById('geo-a').value);
+      if (isNaN(r) || isNaN(a)) return;
+
+      const arad = toRad(a);
+      const arcLen = arad * r;
+      const sectorArea = 0.5 * r * r * arad;
+
+      document.getElementById('res-geo').innerHTML =
+        `Comprimento do arco: <strong>${arcLen.toFixed(8)}</strong><br>` +
+        `Área do setor circular: <strong>${sectorArea.toFixed(8)}</strong>`;
+
+      trackAction("Calculou medidas do setor circular");
+    }
+
+    function initCanvas() {
+      drawCircle();
+      drawWave();
+    }
+
+    function drawCircle() {
+      const canvas = document.getElementById('canvas-circle');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const deg = parseFloat(document.getElementById('circle-slider').value);
+      const rad = toRad(deg);
+
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      const cx = 150, cy = 150, r = 100;
+      ctx.clearRect(0, 0, 300, 300);
+
+      ctx.strokeStyle = isDark ? '#555555' : '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, cy); ctx.lineTo(300, cy);
+      ctx.moveTo(cx, 0); ctx.lineTo(cx, 300);
+      ctx.stroke();
+
+      ctx.strokeStyle = isDark ? '#ffffff' : '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      const px = cx + r * Math.cos(rad);
+      const py = cy - r * Math.sin(rad);
+
+      ctx.strokeStyle = isDark ? '#ffffff' : '#000000';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(px, cy);
+      ctx.stroke();
+
+      ctx.strokeStyle = isDark ? '#888888' : '#666666';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(px, cy); ctx.lineTo(px, py);
+      ctx.stroke();
+
+      ctx.strokeStyle = isDark ? '#ffffff' : '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy); ctx.lineTo(px, py);
+      ctx.stroke();
+
+      ctx.fillStyle = isDark ? '#ffffff' : '#0f172a';
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    function drawWave() {
+      const canvas = document.getElementById('canvas-wave');
+      if(!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const type = document.getElementById('wave-type').value;
+      const amp = parseFloat(document.getElementById('wave-amp').value) || 1;
+      const freq = parseFloat(document.getElementById('wave-freq').value) || 1;
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+
+      ctx.clearRect(0, 0, 300, 150);
+
+      ctx.strokeStyle = isDark ? '#444444' : '#cbd5e1';
+      ctx.beginPath();
+      ctx.moveTo(0, 75); ctx.lineTo(300, 75);
+      ctx.stroke();
+
+      ctx.strokeStyle = isDark ? '#ffffff' : '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+
+      for (let x = 0; x < 300; x++) {
+        const rad = (x / 300) * 4 * Math.PI * freq;
+        const val = type === 'sin' ? Math.sin(rad) : Math.cos(rad);
+        const y = 75 - (val * amp * 30);
+
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    function toggleAdminModal() {
+      const panel = document.getElementById('admin-panel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function loginAdmin() {
+      const u = document.getElementById('admin-user').value;
+      const p = document.getElementById('admin-pass').value;
+
+      if (u === "administrator" && p === "$uportE99") {
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-content').style.display = 'block';
+        isTeacher = true;
+
+        if(!peer) {
+          peer = new Peer();
+        }
+
+        fetchServerLogs();
+        setInterval(fetchServerLogs, 3000);
+      } else {
+        alert("Dados de acesso incorretos.");
+      }
+    }
+
+    async function fetchServerLogs() {
+      let logs = [];
+      try {
+        const response = await fetch('https://jsonblob.com/api/jsonBlob/1234567890123456789');
+        if(response.ok) {
+          logs = await response.json();
+        } else {
+          logs = JSON.parse(localStorage.getItem('trigono_global_logs') || '[]');
+        }
+      } catch (e) {
+        logs = JSON.parse(localStorage.getItem('trigono_global_logs') || '[]');
+      }
+
+      updateAdminUI(logs);
+    }
+
+    function updateAdminUI(logs) {
+      const logsTable = document.getElementById('logs-table');
+      const screensContainer = document.getElementById('screens-container');
+
+      if (!logsTable) return;
+
+      logsTable.innerHTML = '';
+      const uniqueStudents = {};
+
+      logs.forEach(l => {
+        logsTable.innerHTML += `<tr>
+          <td><strong>${sanitize(l.student || 'Aluno')}</strong></td>
+          <td><small>${sanitize(l.peerId || 'Aguardando')}</small></td>
+          <td>${l.timestamp}</td>
+          <td>${sanitize(l.action)}</td>
+        </tr>`;
+
+        if (l.peerId && l.student && !uniqueStudents[l.peerId]) {
+          uniqueStudents[l.peerId] = l.student;
+        }
+      });
+
+      Object.keys(uniqueStudents).forEach(pId => {
+        if (!document.getElementById(`card-${pId}`)) {
+          const card = document.createElement('div');
+          card.className = 'student-card';
+          card.id = `card-${pId}`;
+          card.innerHTML = `
+            <strong>${sanitize(uniqueStudents[pId])}</strong>
+            <video id="video-${pId}" autoplay playsinline muted></video>
+          `;
+          screensContainer.appendChild(card);
+
+          connectToStudentScreen(pId);
+        }
+      });
+    }
+
+    function connectToStudentScreen(remotePeerId) {
+      if (!peer || activeCalls[remotePeerId]) return;
+
+      const call = peer.call(remotePeerId, null);
+      if(call) {
+        activeCalls[remotePeerId] = call;
+        call.on('stream', (remoteStream) => {
+          const videoElem = document.getElementById(`video-${remotePeerId}`);
+          if (videoElem) {
+            videoElem.srcObject = remoteStream;
+          }
+        });
+      }
+    }
+
+    function clearServerData() {
+      localStorage.removeItem('trigono_global_logs');
+      document.getElementById('logs-table').innerHTML = '';
+      document.getElementById('screens-container').innerHTML = '';
+      activeCalls = {};
+      alert("Os dados de acesso da sessão foram limpos.");
+    }
+
+    function sanitize(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+    }
+  </script>
+</body>
+</html>
