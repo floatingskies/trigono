@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trigono, Plataforma de Trigonometria</title>
+  <title>Trigono — Plataforma de Trigonometria e Pitágoras</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
     h2 { font-size: 1.3rem; border-bottom: 2px solid var(--border-color); padding-bottom: 6px; margin-bottom: 12px; }
     h3 { font-size: 1.05rem; }
 
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1150px; margin: 0 auto; }
     .card { background: var(--card-bg); border: 2px solid var(--border-color); padding: 18px; margin-bottom: 16px; border-radius: 0px; }
 
     .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -68,8 +68,9 @@
     button.alt { background: var(--accent); color: var(--bg-color); border-color: var(--border-color); }
     button.danger { background: #000000; color: #ffffff; border-color: #ffffff; }
     [data-theme="dark"] button.danger { background: #ffffff; color: #000000; border-color: #ffffff; }
+    button.tiny { width: auto; display: inline-block; margin: 4px 6px 0 0; padding: 6px 12px; font-size: 0.78rem; }
 
-    #lock-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    #lock-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; overflow-y: auto; }
 
     .result { margin-top: 12px; padding: 12px; background: var(--result-bg); border-left: 4px solid var(--result-border); font-size: 0.9rem; line-height: 1.5; color: var(--result-text); overflow-wrap: break-word; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
@@ -82,14 +83,16 @@
 
     .screen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
     .student-card { border: 2px solid var(--border-color); padding: 10px; background: var(--card-bg); }
-    .student-card video { width: 100%; height: 180px; background: #000; border: 1px solid var(--border-color); object-fit: contain; }
+    .vid-slot { position: relative; width: 100%; height: 180px; background: #000; border: 1px solid var(--border-color); }
+    .vid-slot video { width: 100%; height: 100%; background: #000; object-fit: contain; display: block; }
+    .sig-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #94a3b8; font-size: 0.8rem; line-height: 1.5; background: #0b1220; padding: 10px; }
+    .student-card .sc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
 
     .header-actions { display: flex; gap: 8px; align-items: center; }
 
     .formula-header { display: flex; flex-wrap: wrap; gap: 12px; background: var(--result-bg); padding: 12px; border: 1px solid var(--border-color); margin-top: 12px; font-size: 0.85rem; }
     .formula-item { flex: 1 1 200px; }
 
-    /* ===== melhorias 2.0 ===== */
     .nav-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .nav-chips a { font-size: 0.78rem; font-weight: 600; text-decoration: none; color: var(--text-color); border: 1px solid var(--border-color); padding: 4px 10px; background: var(--card-bg); }
     .nav-chips a:hover { background: var(--accent); color: var(--bg-color); }
@@ -120,22 +123,48 @@
 
     .quad-signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 12px; font-size: 0.8rem; }
     .quad-signs div { border: 1px solid var(--border-color); padding: 8px 10px; background: var(--result-bg); }
+
+    .soh-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .soh-card { border: 2px solid var(--border-color); padding: 12px; text-align: center; background: var(--result-bg); font-size: 0.85rem; }
+    .soh-card .big { font-size: 1.15rem; font-weight: 700; margin: 6px 0; font-family: ui-monospace, Menlo, monospace; }
+    .tri-card { border: 2px solid var(--border-color); background: var(--result-bg); padding: 12px; margin-top: 10px; }
+    .tri-card code { display: block; margin: 3px 0; }
+
+    .axis-card { border: 2px solid var(--border-color); background: var(--result-bg); padding: 12px; margin-top: 12px; font-size: 0.86rem; line-height: 1.6; }
+    .axis-card b { font-family: ui-monospace, Menlo, monospace; }
+    .res-example { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    textarea { width: 100%; padding: 12px; border: 2px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1rem; min-height: 70px; margin-top: 8px; resize: vertical; }
+    .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border: 1.5px solid var(--border-color); }
+    .badge-ok { color: #059669; border-color: #059669; }
+    .badge-warn { color: #d97706; border-color: #d97706; }
+    .badge-live { color: #16a34a; border-color: #16a34a; }
+
+    .sect-tag { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); background: var(--code-bg); border: 1px solid var(--code-border); padding: 2px 8px; display: inline-block; margin-bottom: 8px; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .ok { color: #059669; font-weight: 600; }
+    .err { color: #dc2626; font-weight: 600; }
   </style>
 </head>
 <body>
 
   <div id="lock-screen">
-    <h2>Trigono | Plataforma de Trigonometria</h2>
-    <p style="max-width: 550px; margin: 14px 0; font-size: 0.95rem; color: var(--text-secondary);">
-      Para iniciar sua sessão de uso na aula, o compartilhamento de tela é obrigatório. O professor conseguirá acompanhar sua transmissão em tempo real no painel central.
+    <h2>Trigono | Plataforma de Trigonometria e Pitágoras</h2>
+    <p style="max-width: 560px; margin: 14px 0; font-size: 0.95rem; color: var(--text-secondary);">
+      Para começar a aula, informe seu nome. O compartilhamento de tela é recomendado: o professor
+      acompanha sua transmissão em tempo real no painel central. Se você não puder compartilhar agora,
+      pode entrar como <strong>observador</strong> — o app continua 100% funcional e o professor verá
+      seu cartão de identificação no lugar da tela.
     </p>
 
-    <div style="background: var(--card-bg); padding: 12px; text-align: left; font-size: 0.8rem; margin-bottom: 16px; max-width: 550px; border: 1px solid var(--border-color); color: var(--text-secondary);">
-      <strong>Conformidade LGPD:</strong> Coletamos apenas seu identificador de aluno e o sinal da sua transmissão durante o período de uso ativado. Nenhum dado pessoal sensível é gravado de forma permanente.
+    <div style="background: var(--card-bg); padding: 12px; text-align: left; font-size: 0.8rem; margin-bottom: 16px; max-width: 560px; border: 1px solid var(--border-color); color: var(--text-secondary);">
+      <strong>Conformidade LGPD:</strong> coletamos apenas o identificador do aluno, o sinal da transmissão
+      durante a sessão ativa e o histórico de ações dentro da aula. Nenhum dado pessoal sensível é retido de forma permanente.
     </div>
 
     <input type="text" id="student-name" placeholder="Digite seu nome completo" style="max-width: 450px;">
     <button onclick="startMonitoring()" style="max-width: 450px;">Entrar e Compartilhar Tela</button>
+    <button onclick="continueAsObserver()" class="alt" style="max-width: 450px;">Continuar sem compartilhar (modo observador)</button>
   </div>
 
   <div class="container">
@@ -143,7 +172,7 @@
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
         <div>
           <h1 style="margin:0;">Trigono</h1>
-          <small style="color: var(--text-secondary); font-weight: 600;">Plataforma completa de estudos e cálculos trigonométricos — com ângulos visíveis, fórmulas verificadas e modo de fazer passo a passo</small>
+          <small style="color: var(--text-secondary); font-weight: 600;">Plataforma completa de trigonometria + Teorema de Pitágoras — com círculo interativo, resolvedor passo a passo e fórmulas verificadas</small>
         </div>
         <div class="header-actions">
           <button onclick="toggleDarkMode()" style="width: auto; margin: 0;">Tema Dark</button>
@@ -151,201 +180,134 @@
         </div>
       </div>
 
-      <!-- Fórmulas Principais na Header -->
       <div class="formula-header">
-        <div class="formula-item"><strong>Graus → Radianos:</strong><br>radianos = graus × (π / 180)</div>
-        <div class="formula-item"><strong>Radianos → Graus:</strong><br>graus = radianos × (180 / π)</div>
-        <div class="formula-item"><strong>Definição de tangente:</strong><br>tan(θ) = sen(θ) / cos(θ)</div>
+        <div class="formula-item"><strong>Pitágoras:</strong><br>a² + b² = c²</div>
+        <div class="formula-item"><strong>SOH–CAH–TOA:</strong><br>sen = CO/h · cos = CA/h · tan = CO/CA</div>
+        <div class="formula-item"><strong>Graus ↔ Radianos:</strong><br>rad = graus × π/180</div>
+        <div class="formula-item"><strong>tan(θ) = sen(θ) / cos(θ)</strong><br>· cot = cos/sen · sec = 1/cos · csc = 1/sen</div>
         <div class="formula-item"><strong>Identidade Fundamental:</strong><br>sen²(θ) + cos²(θ) = 1</div>
         <div class="formula-item"><strong>Lei dos Senos:</strong><br>a/sen(A) = b/sen(B) = c/sen(C) = 2R</div>
         <div class="formula-item"><strong>Lei dos Cossenos:</strong><br>c² = a² + b² − 2·a·b·cos(C)</div>
       </div>
-      <p class="note">Todos os resultados numéricos são <strong>arredondados a 4 casas decimais</strong>. Quando existe, a forma exata (fração de π ou radical) também é mostrada, junto do modo de fazer passo a passo.</p>
+      <p class="note">Resultados numéricos são <strong>arredondados a 4 casas</strong>. Sempre que há forma exata
+        (fração de π, radical ou fração de notável), ela é mostrada, junto do modo de fazer passo a passo.
+        Na seção <strong>Resolvedor</strong> você pode digitar a expressão exatamente como está no caderno.</p>
 
       <nav class="nav-chips">
-        <a href="#sec-tabela">1. Tabela notáveis</a>
-        <a href="#sec-viz">2. Visualizador</a>
-        <a href="#sec-tri">3. Triângulo retângulo</a>
-        <a href="#sec-arcos">4. Arcos</a>
-        <a href="#sec-func">5. 6 funções</a>
-        <a href="#sec-leis">6. Senos e cossenos</a>
-        <a href="#sec-soma">7. Adição de arcos</a>
-        <a href="#sec-duplo">8. Arco duplo</a>
-        <a href="#sec-prod">9. Produto</a>
-        <a href="#sec-eq">10. Equações</a>
-        <a href="#sec-geo">11. Círculo</a>
+        <a href="#sec-conv">1. Conversor</a>
+        <a href="#sec-tabela">2. Tabela notáveis</a>
+        <a href="#sec-viz">3. Visualizador</a>
+        <a href="#sec-soh">4. SOH–CAH–TOA</a>
+        <a href="#sec-pit">5. Pitágoras</a>
+        <a href="#sec-tri">6. Triângulo ret.</a>
+        <a href="#sec-arcos">7. Arcos</a>
+        <a href="#sec-func">8. 6 funções</a>
+        <a href="#sec-res">9. Resolvedor</a>
+        <a href="#sec-leis">10. Senos/cossenos</a>
+        <a href="#sec-soma">11. Adição de arcos</a>
+        <a href="#sec-duplo">12. Duplo/metade</a>
+        <a href="#sec-prod">13. Produto</a>
+        <a href="#sec-eq">14. Equações</a>
+        <a href="#sec-geo">15. Círculo</a>
       </nav>
     </header>
 
-    <!-- Seção de Conversor Dedicado -->
-    <div class="card">
-      <h2>Conversor Preciso de Ângulos (Graus e Radianos)</h2>
+    <div class="card" id="sec-conv">
+      <h2>1. Conversor Preciso de Ângulos (Graus e Radianos)</h2>
       <div class="grid grid-2">
         <div>
           <h3>Graus para Radianos</h3>
-          <label>Ângulo em Graus (°):</label>
+          <label>Ângulo em graus (°):</label>
           <input type="number" id="input-deg" step="any" placeholder="Exemplo: 180" oninput="convertDegToRad(); trackAction('Convertendo Graus para Radianos')">
+          <button class="tiny" onclick="document.getElementById('input-deg').value=45;convertDegToRad();">45°</button>
+          <button class="tiny" onclick="document.getElementById('input-deg').value=135;convertDegToRad();">135°</button>
+          <button class="tiny" onclick="document.getElementById('input-deg').value=22.5;convertDegToRad();">22.5°</button>
           <div id="explain-deg" class="result">Digite um valor para calcular a conversão.</div>
         </div>
         <div>
           <h3>Radianos para Graus</h3>
-          <label>Ângulo em Radianos (rad):</label>
+          <label>Ângulo em radianos (rad):</label>
           <input type="number" id="input-rad" step="any" placeholder="Exemplo: 3.14159265" oninput="convertRadToDeg(); trackAction('Convertendo Radianos para Graus')">
+          <button class="tiny" onclick="document.getElementById('input-rad').value=Math.PI;convertRadToDeg();">π</button>
+          <button class="tiny" onclick="document.getElementById('input-rad').value=Math.PI/4;convertRadToDeg();">π/4</button>
+          <button class="tiny" onclick="document.getElementById('input-rad').value=2*Math.PI;convertRadToDeg();">2π</button>
           <div id="explain-rad" class="result">Digite um valor para calcular a conversão.</div>
         </div>
       </div>
     </div>
 
     <div class="card" id="sec-tabela">
-      <h2>1. Tabela de Ângulos Notáveis — valores exatos e aproximados</h2>
+      <h2>2. Tabela de Ângulos Notáveis — 6 funções, formas exatas e aproximadas</h2>
+      <p class="note">Ângulos de 15° em 15° cobrem o círculo inteiro. As formas exatas usam as frações notáveis:
+        <code>1/2</code>, <code>√2/2</code>, <code>√3/2</code>, <code>(√6−√2)/4</code> e <code>(√6+√2)/4</code>.</p>
       <div style="overflow-x: auto;">
         <table>
           <thead>
             <tr>
-              <th>Função / Ângulo</th>
-              <th>0° (0)</th>
-              <th>30° (π/6)</th>
-              <th>45° (π/4)</th>
-              <th>60° (π/3)</th>
-              <th>90° (π/2)</th>
-              <th>120° (2π/3)</th>
-              <th>135° (3π/4)</th>
-              <th>150° (5π/6)</th>
-              <th>180° (π)</th>
+              <th>Ângulo</th><th>sen</th><th>cos</th><th>tan</th><th>sec</th><th>csc</th><th>cot</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>Seno (sen)</strong></td>
-              <td>0 <small>0.0000</small></td>
-              <td>1/2 <small>0.5000</small></td>
-              <td>√2/2 <small>0.7071</small></td>
-              <td>√3/2 <small>0.8660</small></td>
-              <td>1 <small>1.0000</small></td>
-              <td>√3/2 <small>0.8660</small></td>
-              <td>√2/2 <small>0.7071</small></td>
-              <td>1/2 <small>0.5000</small></td>
-              <td>0 <small>0.0000</small></td>
-            </tr>
-            <tr>
-              <td><strong>Cosseno (cos)</strong></td>
-              <td>1 <small>1.0000</small></td>
-              <td>√3/2 <small>0.8660</small></td>
-              <td>√2/2 <small>0.7071</small></td>
-              <td>1/2 <small>0.5000</small></td>
-              <td>0 <small>0.0000</small></td>
-              <td>−1/2 <small>−0.5000</small></td>
-              <td>−√2/2 <small>−0.7071</small></td>
-              <td>−√3/2 <small>−0.8660</small></td>
-              <td>−1 <small>−1.0000</small></td>
-            </tr>
-            <tr>
-              <td><strong>Tangente (tan)</strong></td>
-              <td>0 <small>0.0000</small></td>
-              <td>√3/3 <small>0.5774</small></td>
-              <td>1 <small>1.0000</small></td>
-              <td>√3 <small>1.7321</small></td>
-              <td>não definida <small>cos = 0</small></td>
-              <td>−√3 <small>−1.7321</small></td>
-              <td>−1 <small>−1.0000</small></td>
-              <td>−√3/3 <small>−0.5774</small></td>
-              <td>0 <small>0.0000</small></td>
-            </tr>
-          </tbody>
+          <tbody id="notable-body"></tbody>
         </table>
       </div>
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Função / Ângulo</th>
-              <th>180° (π)</th>
-              <th>210° (7π/6)</th>
-              <th>225° (5π/4)</th>
-              <th>240° (4π/3)</th>
-              <th>270° (3π/2)</th>
-              <th>300° (5π/3)</th>
-              <th>315° (7π/4)</th>
-              <th>330° (11π/6)</th>
-              <th>360° (2π)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Seno (sen)</strong></td>
-              <td>0 <small>0.0000</small></td>
-              <td>−1/2 <small>−0.5000</small></td>
-              <td>−√2/2 <small>−0.7071</small></td>
-              <td>−√3/2 <small>−0.8660</small></td>
-              <td>−1 <small>−1.0000</small></td>
-              <td>−√3/2 <small>−0.8660</small></td>
-              <td>−√2/2 <small>−0.7071</small></td>
-              <td>−1/2 <small>−0.5000</small></td>
-              <td>0 <small>0.0000</small></td>
-            </tr>
-            <tr>
-              <td><strong>Cosseno (cos)</strong></td>
-              <td>−1 <small>−1.0000</small></td>
-              <td>−√3/2 <small>−0.8660</small></td>
-              <td>−√2/2 <small>−0.7071</small></td>
-              <td>−1/2 <small>−0.5000</small></td>
-              <td>0 <small>0.0000</small></td>
-              <td>1/2 <small>0.5000</small></td>
-              <td>√2/2 <small>0.7071</small></td>
-              <td>√3/2 <small>0.8660</small></td>
-              <td>1 <small>1.0000</small></td>
-            </tr>
-            <tr>
-              <td><strong>Tangente (tan)</strong></td>
-              <td>0 <small>0.0000</small></td>
-              <td>√3/3 <small>0.5774</small></td>
-              <td>1 <small>1.0000</small></td>
-              <td>√3 <small>1.7321</small></td>
-              <td>não definida <small>cos = 0</small></td>
-              <td>−√3 <small>−1.7321</small></td>
-              <td>−1 <small>−1.0000</small></td>
-              <td>−√3/3 <small>−0.5774</small></td>
-              <td>0 <small>0.0000</small></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top: 12px; font-size: 0.88rem; color: var(--text-secondary);">
-        <strong>Identidades Fundamentais:</strong> sen²θ + cos²θ = 1 &nbsp;|&nbsp; 1 + tan²θ = sec²θ &nbsp;|&nbsp; 1 + cot²θ = csc²θ &nbsp;|&nbsp; tan θ = sen θ / cos θ &nbsp;|&nbsp; cot θ = cos θ / sen θ
-      </p>
       <div class="quad-signs">
         <div><strong>1º quadrante</strong> (0°–90°):<br>sen +, cos +, tan +</div>
         <div><strong>2º quadrante</strong> (90°–180°):<br>sen +, cos −, tan −</div>
         <div><strong>3º quadrante</strong> (180°–270°):<br>sen −, cos −, tan +</div>
         <div><strong>4º quadrante</strong> (270°–360°):<br>sen −, cos +, tan −</div>
       </div>
-      <p class="note"><strong>Macete:</strong> todos são positivos no 1º quadrante; no 2º só o seno, no 3º só a tangente e no 4º só o cosseno. A tangente não existe quando o cosseno é zero (90° e 270°).</p>
+      <p style="margin-top: 12px; font-size: 0.88rem; color: var(--text-secondary);">
+        <strong>Macete dos sinais:</strong> no 1º quadrante todos são positivos; no 2º só o <strong>seno</strong>;
+        no 3º só a <strong>tangente</strong>; no 4º só o <strong>cosseno</strong>. A tangente não existe onde cos = 0 (90° e 270°),
+        e as recíprocas não existem onde a função correspondente é zero.
+      </p>
+      <div class="grid grid-2">
+        <div class="tri-card">
+          <strong>Triângulo especial 30°–60°–90°</strong> (lados 1 : √3 : 2)
+          <code>sen 30° = 1/2 · cos 30° = √3/2 · tan 30° = √3/3</code>
+          <code>sen 60° = √3/2 · cos 60° = 1/2 · tan 60° = √3</code>
+          <small class="note">A hipotenusa tem o dobro do menor cateto; o cateto maior vale o menor × √3.</small>
+        </div>
+        <div class="tri-card">
+          <strong>Triângulo especial 45°–45°–90°</strong> (lados 1 : 1 : √2)
+          <code>sen 45° = √2/2 · cos 45° = √2/2 · tan 45° = 1</code>
+          <small class="note">Triângulo retângulo isósceles: os dois catetos são iguais e a hipotenusa vale cateto × √2.</small>
+        </div>
+      </div>
     </div>
 
     <div class="card" id="sec-viz">
-      <h2>2. Visualizador Gráfico com Ângulos Visíveis</h2>
+      <h2>3. Visualizador do Círculo Trigonométrico + Ondas</h2>
       <div class="grid grid-2">
         <div>
           <div class="slider-row">
-            <label for="circle-slider">Ângulo θ no círculo:</label>
-            <span class="ang-label" id="circle-deg-label">θ = 45.0°</span>
+            <label for="circle-slider">Ângulo θ:</label>
+            <span class="ang-label" id="circle-deg-label">θ = 45°</span>
           </div>
           <input type="range" id="circle-slider" min="0" max="360" value="45" step="1" oninput="drawCircle(); trackAction('Moveu o Círculo Trigonométrico')">
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <button class="tiny" onclick="toggleCircleAnim()" id="anim-btn">▶ Girar</button>
+            <button class="tiny" onclick="document.getElementById('circle-slider').value=0;drawCircle();">0°</button>
+            <button class="tiny" onclick="document.getElementById('circle-slider').value=30;drawCircle();">30°</button>
+            <button class="tiny" onclick="document.getElementById('circle-slider').value=45;drawCircle();">45°</button>
+            <button class="tiny" onclick="document.getElementById('circle-slider').value=90;drawCircle();">90°</button>
+          </div>
           <div class="check-row">
             <label class="check"><input type="checkbox" id="cb-sen" checked onchange="drawCircle()"> seno</label>
             <label class="check"><input type="checkbox" id="cb-cos" checked onchange="drawCircle()"> cosseno</label>
             <label class="check"><input type="checkbox" id="cb-tan" onchange="drawCircle()"> tangente</label>
+            <label class="check"><input type="checkbox" id="cb-quad" checked onchange="drawCircle()"> destacar quadrante</label>
           </div>
           <canvas id="canvas-circle"></canvas>
           <div class="values-panel" id="circle-values"></div>
           <div class="legend">
-            <span><i class="dot" style="background:#e11d48"></i> seno (vertical)</span>
-            <span><i class="dot" style="background:#2563eb"></i> cosseno (horizontal)</span>
-            <span><i class="dot" style="background:#d97706"></i> tangente</span>
+            <span><i class="dot" style="background:#e11d48"></i> seno (vertical = CO/h)</span>
+            <span><i class="dot" style="background:#2563eb"></i> cosseno (horizontal = CA/h)</span>
+            <span><i class="dot" style="background:#d97706"></i> tangente (CO/CA)</span>
             <span><i class="dot" style="background:#7c3aed"></i> ângulo θ (arco)</span>
             <span><i class="dot" style="background:#059669"></i> raio = hipotenusa</span>
           </div>
-          <p class="note">O arco violeta mostra o ângulo θ a partir do eixo x (sentido anti-horário). O triângulo interno é o triângulo de referência: cateto vertical = seno, cateto horizontal = cosseno, hipotenusa = raio (= 1).</p>
+          <p class="note">No círculo, o raio vale 1, então <strong>sen θ = CO/h</strong> e <strong>cos θ = CA/h</strong> viram apenas o comprimento dos segmentos. O quadrante do ângulo fica destacado: a cor mostra onde sen, cos e tan são positivos/negativos.</p>
         </div>
         <div>
           <label>Onda Senoidal ou Cossenoidal:</label>
@@ -363,13 +325,92 @@
           </div>
           <canvas id="canvas-wave"></canvas>
           <div class="values-panel" id="wave-info"></div>
-          <p class="note">O eixo x está em radianos (0 a 4π). A linha tracejada violeta marca o mesmo θ do círculo ao lado: o ponto sobre a curva mostra o valor da função naquele ângulo — é assim que o círculo "gera" a onda.</p>
+          <p class="note">O eixo x está em radianos (0 a 4π). O período é <code>2π/|B|</code>. A linha tracejada violeta marca o mesmo θ do círculo: o ponto sobre a curva mostra o valor naquele ângulo — é assim que o círculo "gera" a onda.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="sec-soh">
+      <h2>4. SOH–CAH–TOA — as razões do triângulo retângulo</h2>
+      <div class="soh-box">
+        <div class="soh-card">
+          <div>Seno: <strong>S = O / H</strong></div>
+          <div class="big">sen α = CO / h</div>
+          <div>sen α = cateto oposto / hipotenusa</div>
+        </div>
+        <div class="soh-card">
+          <div>Cosseno: <strong>C = A / H</strong></div>
+          <div class="big">cos α = CA / h</div>
+          <div>cos α = cateto adjacente / hipotenusa</div>
+        </div>
+        <div class="soh-card">
+          <div>Tangente: <strong>T = O / A</strong></div>
+          <div class="big">tan α = CO / CA</div>
+          <div>tan α = cateto oposto / cateto adjacente</div>
+        </div>
+      </div>
+      <p class="note">Macete <strong>SOH–CAH–TOA</strong> (lê-se "soca-Toa"): <code>Sen = Oposto/Hipotenusa</code>,
+        <code>Cos = Adjacente/Hipotenusa</code>, <code>Tan = Oposto/Adjacente</code>.</p>
+      <div class="grid grid-2">
+        <div>
+          <h3>Construtor interativo</h3>
+          <div class="slider-row">
+            <label for="soh-angle">Ângulo α:</label>
+            <span class="ang-label" id="soh-angle-label">α = 30°</span>
+          </div>
+          <input type="range" id="soh-angle" min="1" max="89" value="30" step="1" oninput="calcSoh(); trackAction('Ajustou ângulo do SOH')">
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <button class="tiny" onclick="document.getElementById('soh-angle').value=15;document.getElementById('soh-angle-label').textContent='α = 15°';calcSoh();">15°</button>
+            <button class="tiny" onclick="document.getElementById('soh-angle').value=30;document.getElementById('soh-angle-label').textContent='α = 30°';calcSoh();">30°</button>
+            <button class="tiny" onclick="document.getElementById('soh-angle').value=45;document.getElementById('soh-angle-label').textContent='α = 45°';calcSoh();">45°</button>
+            <button class="tiny" onclick="document.getElementById('soh-angle').value=60;document.getElementById('soh-angle-label').textContent='α = 60°';calcSoh();">60°</button>
+          </div>
+          <div class="slider-row">
+            <label for="soh-hip">Hipotenusa h:</label>
+            <span class="ang-label" id="soh-hip-label">h = 10</span>
+          </div>
+          <input type="range" id="soh-hip" min="1" max="20" value="10" step="0.5" oninput="calcSoh(); trackAction('Ajustou hipotenusa do SOH')">
+          <button onclick="calcSoh()">Calcular Razões</button>
+          <div id="res-soh" class="result">Ajuste o ângulo e a hipotenusa para ver CO, CA e as três razões.</div>
+        </div>
+        <div>
+          <canvas id="canvas-soh"></canvas>
+          <p class="note">O triângulo é desenhado em escala a partir da hipotenusa <strong>h</strong> e do ângulo <strong>α</strong>:
+            <code>CO = h·sen α</code>, <code>CA = h·cos α</code>. Confira: as razões CO/h, CA/h e CO/CA batem exatamente com sen, cos e tan de α.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="sec-pit">
+      <h2>5. Teorema de Pitágoras — com verificação de terno pitagórico</h2>
+      <div class="grid grid-2">
+        <div>
+          <label>Cateto a:</label>
+          <input type="number" id="pit-a" step="any" placeholder="Exemplo: 3" oninput="trackAction('Digitou cateto a (Pitágoras)')">
+          <label>Cateto b:</label>
+          <input type="number" id="pit-b" step="any" placeholder="Exemplo: 4" oninput="trackAction('Digitou cateto b (Pitágoras)')">
+          <label>Hipotenusa c:</label>
+          <input type="number" id="pit-c" step="any" placeholder="Exemplo: 5" oninput="trackAction('Digitou hipotenusa c (Pitágoras)')">
+          <button onclick="calcPitagoras()">Calcular e Verificar</button>
+          <div>
+            <button class="tiny" onclick="setPit(3,4,0)">3·4·5</button>
+            <button class="tiny" onclick="setPit(5,12,0)">5·12·13</button>
+            <button class="tiny" onclick="setPit(8,15,0)">8·15·17</button>
+            <button class="tiny" onclick="setPit(7,24,0)">7·24·25</button>
+            <button class="tiny" onclick="setPit(1,1,0)">1·1·√2</button>
+            <button class="tiny" onclick="setPit(1,0,0)">1·√3·2</button>
+          </div>
+          <div id="res-pit" class="result">Preencha dois dos três valores (deixe um em branco) e o terceiro será calculado pelo Teorema de Pitágoras.</div>
+        </div>
+        <div>
+          <canvas id="canvas-pit"></canvas>
+          <p class="note">a em rosa (cateto oposto a α), b em azul (adjacente), c em verde (hipotenusa), com o ângulo reto marcado. Um <strong>terno pitagórico</strong> são três inteiros (ou raízes exatas) com a² + b² = c².</p>
         </div>
       </div>
     </div>
 
     <div class="card" id="sec-tri">
-      <h2>3. Triângulo Retângulo — com desenho e modo de fazer</h2>
+      <h2>6. Triângulo Retângulo Completo — com SOH–CAH–TOA e desenho</h2>
       <div class="grid grid-2">
         <div>
           <label>Cateto Oposto (a):</label>
@@ -379,35 +420,70 @@
           <label>Hipotenusa (c):</label>
           <input type="number" id="tr-hip" step="any" oninput="trackAction('Digitou Hipotenusa')">
           <button onclick="calcRightTriangle()">Calcular Medidas</button>
-          <div id="res-tr" class="result">Preencha pelo menos duas medidas (deixe apenas uma em branco).</div>
+          <div id="res-tr" class="result">Preencha pelo menos duas medidas (deixe apenas uma em branco). Os ângulos e as razões trigonométricas saem junto.</div>
         </div>
         <div>
           <canvas id="canvas-tri"></canvas>
-          <p class="note">Desenho em escala proporcional: a em rosa (cateto oposto), b em azul (cateto adjacente), c em verde (hipotenusa), com os ângulos α e β marcados por arcos.</p>
+          <p class="note">a em rosa (CO), b em azul (CA), c em verde (hipotenusa), ângulos α e β. O resultado mostra sen α = a/c, cos α = b/c e tan α = a/b (SOH–CAH–TOA).</p>
         </div>
       </div>
     </div>
 
     <div class="grid grid-3">
       <div class="card" id="sec-arcos">
-        <h3>4. Análise Completa de Arcos</h3>
-        <label>Ângulo em Graus (°):</label>
-        <input type="number" id="conv-deg" step="any" placeholder="Exemplo: 750" oninput="trackAction('Digitou Graus para converter')">
+        <h3>7. Arcos — determinação positiva mínima e posição</h3>
+        <label>Ângulo em graus (°):</label>
+        <input type="number" id="conv-deg" step="any" placeholder="Exemplos: 750, −30, 1080" oninput="trackAction('Digitou graus para análise de arco')">
         <button onclick="calcDegRadArc()">Analisar Giro</button>
         <div id="res-conv" class="result">Aguardando dados para calcular.</div>
       </div>
 
       <div class="card" id="sec-func">
-        <h3>5. As 6 Funções Trigonométricas</h3>
-        <label>Ângulo em Graus (°):</label>
+        <h3>8. As 6 Funções Trigonométricas</h3>
+        <label>Ângulo em graus (°):</label>
         <input type="number" id="all-angle" step="any" placeholder="Exemplo: 60" oninput="trackAction('Digitou Ângulo para as 6 funções')">
         <button onclick="calcAllTrig()">Calcular Funções</button>
-        <div id="res-all" class="result">Seno, Cosseno, Tangente, Secante, Cossecante e Cotangente.</div>
+        <div id="res-all" class="result">Seno, Cosseno, Tangente, Secante, Cossecante e Cotangente, com sinais e quadrante.</div>
+      </div>
+
+      <div class="card">
+        <h3>7b. Posição visual do arco</h3>
+        <canvas id="canvas-miniarc" style="width:100%;height:250px;"></canvas>
+        <div id="miniarc-caption" class="note">Digite um ângulo na seção 7 para ver a determinação positiva mínima desenhada no círculo.</div>
+      </div>
+    </div>
+
+    <div class="card" id="sec-res">
+      <h2>9. Resolvedor Passo a Passo — escreva a expressão como no caderno</h2>
+      <div class="grid grid-2">
+        <div>
+          <label>Diferencie a escrita: funções trigonométricas usam graus, com parênteses:</label>
+          <textarea id="res-input" placeholder="sen(45) + cos(30)&#10;ou 2*sen(30)*cos(60)&#10;ou (sen(30))^2 + (cos(30))^2&#10;ou 20*sen(30)&#10;ou sqrt(3)*tan(60)&#10;ou arcsen(1/2)"></textarea>
+          <button onclick="solveExpression(); trackAction('Usou o Resolvedor de expressões')">Resolver Passo a Passo</button>
+          <div class="res-example">
+            <button class="tiny" onclick="fillRes('sen(45) + cos(30)')">sen(45)+cos(30)</button>
+            <button class="tiny" onclick="fillRes('2 * sen(30) * cos(60)')">2·sen30·cos60</button>
+            <button class="tiny" onclick="fillRes('(sen(30))^2 + (cos(30))^2')">sen²30+cos²30</button>
+            <button class="tiny" onclick="fillRes('20 * sen(30)')">20·sen30</button>
+            <button class="tiny" onclick="fillRes('sqrt(3) * tan(60)')">√3·tan60</button>
+            <button class="tiny" onclick="fillRes('arcsen(1/2)')">arcsen(1/2)</button>
+            <button class="tiny" onclick="fillRes('5 * (cos(60) + sen(30) * tan(45))')">fórmula combinada</button>
+          </div>
+          <div class="note" style="margin-top:10px;">
+            <strong>Comandos aceitos:</strong> <code>sen, cos, tan, sec, csc, cot</code> (graus),
+            <code>arcsen, arccos, arctan</code> (resultado em graus),
+            <code>sqrt, abs, ln, log, exp</code>, constantes <code>pi</code> e <code>e</code>,
+            operadores <code>+ − * / ^</code> e parênteses. Use <code>*</code> para multiplicação.
+          </div>
+        </div>
+        <div>
+          <div id="res-out" class="result">Escreva uma expressão acima e clique em <strong>Resolver Passo a Passo</strong>.</div>
+        </div>
       </div>
     </div>
 
     <div class="card" id="sec-leis">
-      <h2>6. Lei dos Senos e Cossenos — com desenho e modo de fazer</h2>
+      <h2>10. Lei dos Senos e Cossenos — com desenho e modo de fazer</h2>
       <div class="grid grid-2">
         <div>
           <label>Lado a:</label><input type="number" id="law-a" step="any">
@@ -418,14 +494,14 @@
         </div>
         <div>
           <canvas id="canvas-law"></canvas>
-          <p class="note">Triângulo desenhado em escala: a (azul), b (rosa), c (verde), com os três ângulos marcados por arcos.</p>
+          <p class="note">Triângulo desenhado em escala: a (azul), b (rosa), c (verde). Quando C = 90°, a Lei dos Cossenos se reduz ao Teorema de Pitágoras.</p>
         </div>
       </div>
     </div>
 
     <div class="grid grid-3">
       <div class="card" id="sec-soma">
-        <h3>7. Adição e Subtração de Arcos</h3>
+        <h3>11. Adição e Subtração de Arcos</h3>
         <label>Ângulo A (°):</label><input type="number" id="add-A" step="any" value="30">
         <label>Ângulo B (°):</label><input type="number" id="add-B" step="any" value="45">
         <button onclick="calcAddArcs()">Calcular Operações</button>
@@ -433,14 +509,14 @@
       </div>
 
       <div class="card" id="sec-duplo">
-        <h3>8. Arco Duplo e Arco Metade</h3>
+        <h3>12. Arco Duplo e Arco Metade</h3>
         <label>Ângulo θ (°):</label><input type="number" id="double-angle" step="any" value="30">
         <button onclick="calcDoubleHalf()">Calcular Transformações</button>
         <div id="res-double" class="result">Aguardando dados para calcular.</div>
       </div>
 
       <div class="card" id="sec-prod">
-        <h3>9. Transformação em Produto</h3>
+        <h3>13. Transformação em Produto</h3>
         <label>Ângulo p (°):</label><input type="number" id="prod-p" step="any" value="60">
         <label>Ângulo q (°):</label><input type="number" id="prod-q" step="any" value="30">
         <button onclick="calcProdTransf()">Transformar Somas</button>
@@ -448,16 +524,22 @@
       </div>
 
       <div class="card" id="sec-eq">
-        <h3>10. Equações Trigonométricas</h3>
-        <label>Equação sen(x) = k (k entre −1 e 1):</label>
-        <input type="number" id="eq-k" step="0.01" placeholder="Exemplo: 0.5">
+        <h3>14. Equações Trigonométricas</h3>
+        <label>Tipo de equação:</label>
+        <select id="eq-type" onchange="trackAction('Alterou tipo de equação')">
+          <option value="sen">sen(x) = k</option>
+          <option value="cos">cos(x) = k</option>
+          <option value="tan">tan(x) = k</option>
+        </select>
+        <label>Valor de k:</label>
+        <input type="number" id="eq-k" step="any" placeholder="Exemplo: 0.5">
         <button onclick="calcEq()">Encontrar Soluções</button>
         <div id="res-eq" class="result">Aguardando dados para calcular.</div>
       </div>
     </div>
 
     <div class="card" id="sec-geo">
-      <h2>11. Geometria do Círculo — setor desenhado e modo de fazer</h2>
+      <h2>15. Geometria do Círculo — arco, setor, corda e segmento</h2>
       <div class="grid grid-2">
         <div>
           <label>Raio (r):</label><input type="number" id="geo-r" step="any" placeholder="Exemplo: 5">
@@ -467,7 +549,7 @@
         </div>
         <div>
           <canvas id="canvas-sector"></canvas>
-          <p class="note">O setor circular fica destacado em violeta (arco L), com a corda tracejada em rosa. Figura esquemática: os rótulos mostram os valores calculados.</p>
+          <p class="note">O setor circular fica destacado em violeta (arco L = θ·r), com a corda tracejada em rosa (2·r·sen θ/2). O perímetro do setor é L + 2r.</p>
         </div>
       </div>
     </div>
@@ -504,17 +586,21 @@
         </table>
       </div>
     </div>
-
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
   <script>
+    'use strict';
     let currentUser = "";
     let localStream = null;
     let peer = null;
     let peerId = "";
     let isTeacher = false;
     let activeCalls = {};
+    let isObserver = false;
+    let teacherDummy = null;
+    let animTimer = null;
+    const SESSION_KEY = 'trigono_sala_logs';
 
     function toggleDarkMode() {
       const body = document.body;
@@ -532,21 +618,18 @@
       document.body.setAttribute('data-theme', 'dark');
     }
 
-  //  Matematica é matematica
     const toRad = deg => (deg * Math.PI) / 180;
     const toDeg = rad => (rad * 180) / Math.PI;
 
-    // Arredondamento padrão do site: 4 casas decimais.
     function fmt(x, d) {
       d = d === undefined ? 4 : d;
       if (x === null || x === undefined || Number.isNaN(x) || !Number.isFinite(x)) return '—';
-      if (Math.abs(x) < 1e-10) x = 0;
+      if (Math.abs(x) < 1e-10) return '0';
       let s = x.toFixed(d);
       if (s.startsWith('-')) s = '−' + s.slice(1);
       return s;
     }
 
-    // Número "curto" para substituições nas fórmulas (sem zeros à direita).
     function n(x) {
       if (x === null || x === undefined || Number.isNaN(x) || !Number.isFinite(x)) return '—';
       if (Math.abs(x) < 1e-10) return '0';
@@ -562,17 +645,29 @@
       return a;
     }
 
-    // Pi nao é 3,14
     function piFraction(deg) {
       if (!Number.isFinite(deg)) return null;
-      if (Math.abs(deg - Math.round(deg)) > 1e-9) return null;
-      const d = Math.round(deg);
-      if (d === 0) return '0';
-      const g = gcd(d, 180);
-      let num = d / g;
-      const den = 180 / g;
-      const s = num < 0 ? '−' : '';
-      num = Math.abs(num);
+      if (Math.abs(deg) < 1e-10) return '0';
+      if (/[eE]/.test(String(deg))) return null;
+      const neg = deg < 0;
+      const abs = Math.abs(deg);
+      const sAbs = String(abs);
+      const dot = sAbs.indexOf('.');
+      let num, den = 180;
+      if (dot === -1) {
+        num = Math.round(abs);
+      } else {
+        const fracLen = sAbs.length - dot - 1;
+        if (fracLen > 9) return null;
+        const mult = Math.pow(10, fracLen);
+        num = Math.round(abs * mult);
+        den = 180 * mult;
+      }
+      if (num === 0) return '0';
+      const g = gcd(num, den);
+      num = Math.round(num / g);
+      den = Math.round(den / g);
+      const s = neg ? '−' : '';
       if (den === 1) return s + (num === 1 ? 'π' : num + 'π');
       return s + (num === 1 ? '' : String(num)) + 'π/' + den;
     }
@@ -602,105 +697,143 @@
       4: { sen: '−', cos: '+', tan: '−' }
     };
 
-    // Array e constante dos senos
-    const NOTAVEL = {
-      0:   { sen: '0',     cos: '1',      tan: '0' },
-      30:  { sen: '1/2',   cos: '√3/2',   tan: '√3/3' },
-      45:  { sen: '√2/2',  cos: '√2/2',   tan: '1' },
-      60:  { sen: '√3/2',  cos: '1/2',    tan: '√3' },
-      90:  { sen: '1',     cos: '0',      tan: null },
-      120: { sen: '√3/2',  cos: '−1/2',    tan: '−√3' },
-      135: { sen: '√2/2',  cos: '−√2/2',  tan: '−1' },
-      150: { sen: '1/2',   cos: '−√3/2',  tan: '−√3/3' },
-      180: { sen: '0',     cos: '−1',     tan: '0' },
-      210: { sen: '−1/2',  cos: '−√3/2',  tan: '√3/3' },
-      225: { sen: '−√2/2', cos: '−√2/2',  tan: '1' },
-      240: { sen: '−√3/2', cos: '−1/2',   tan: '√3' },
-      270: { sen: '−1',    cos: '0',      tan: null },
-      300: { sen: '−√3/2', cos: '1/2',    tan: '−√3' },
-      315: { sen: '−√2/2', cos: '√2/2',   tan: '−1' },
-      330: { sen: '−1/2',  cos: '√3/2',   tan: '−√3/3' },
-      360: { sen: '0',     cos: '1',      tan: '0' }
+    const QUAD_NAMES = {
+      1: '1º quadrante (0°–90°)',
+      2: '2º quadrante (90°–180°)',
+      3: '3º quadrante (180°–270°)',
+      4: '4º quadrante (270°–360°)'
     };
 
-    function halfAngles(deg) {
-      const r = toRad(deg);
-      const s = Math.sin(r), c = Math.cos(r);
-      const halfDeg = deg / 2;
-      const hs = reduceDeg(halfDeg);
-      const senSign = hs < 180 ? 1 : -1;                        // sen(θ/2) ≥ 0 em [0°, 180°)
-      const cosSign = (hs < 90 || hs >= 270) ? 1 : -1;          // cos(θ/2) ≥ 0 em [0°, 90°) ∪ [270°, 360°)
-      const senHalf = senSign * Math.sqrt((1 - c) / 2);
-      const cosHalf = cosSign * Math.sqrt((1 + c) / 2);
-      const tanHalf = Math.abs(1 + c) < 1e-12 ? null : s / (1 + c);
-      return { halfDeg, hs, senSign, cosSign, senHalf, cosHalf, tanHalf };
+    function axisInfo(r) {
+      const rr = Math.round(r);
+      if (rr % 360 === 0) return 'sobre o eixo x positivo (origem dos arcos)';
+      if (rr === 90) return 'sobre o eixo y positivo';
+      if (rr === 180) return 'sobre o eixo x negativo';
+      if (rr === 270) return 'sobre o eixo y negativo';
+      return 'no ' + quadrantOf(rr) + 'º quadrante';
     }
 
-    // Leis brasileiras só servem pra prender quem tá certo
+    const EXACT_BASE = {
+      0:  { sen: '0',      cos: '1',          tan: '0' },
+      15: { sen: '(√6−√2)/4', cos: '(√6+√2)/4', tan: '2−√3' },
+      30: { sen: '1/2',    cos: '√3/2',       tan: '√3/3' },
+      45: { sen: '√2/2',   cos: '√2/2',       tan: '1' },
+      60: { sen: '√3/2',   cos: '1/2',        tan: '√3' },
+      75: { sen: '(√6+√2)/4', cos: '(√6−√2)/4', tan: '2+√3' },
+      90: { sen: '1',      cos: '0',          tan: null }
+    };
 
-    function lawsSolve(a, b, Cdeg) {
-      const C = toRad(Cdeg);
-      const c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(C));
-      const cosA = (b * b + c * c - a * a) / (2 * b * c);
-      const A = toDeg(Math.acos(Math.min(1, Math.max(-1, cosA))));
-      const B = 180 - A - Cdeg;
-      const area = 0.5 * a * b * Math.sin(C);
-      return { c, cosA, A, B, area };
+    function guardSign(v, neg) {
+      if (v === '0' || v === '1' || v === '−1') return v;
+      if (!neg) return v;
+      if (/[+−-]/.test(v.replace(/^−/, ''))) return '−(' + v + ')';
+      return '−' + v;
+    }
+
+    function exactOf(deg) {
+      if (!Number.isFinite(deg)) return null;
+      const r = reduceDeg(deg);
+      let base, q;
+      if (r <= 90) { base = r; q = quadrantOf(r); }
+      else if (r <= 180) { base = 180 - r; q = quadrantOf(r); }
+      else if (r <= 270) { base = r - 180; q = quadrantOf(r); }
+      else { base = 360 - r; q = quadrantOf(r); }
+      const b = EXACT_BASE[base];
+      if (!b) return null;
+      if (q === 1 || r === 0) return { sen: b.sen, cos: b.cos, tan: b.tan };
+      const sPos = (q === 1 || q === 2);
+      const cPos = (q === 1 || q === 4);
+      const tPos = (q === 1 || q === 3);
+      const val = {
+        sen: guardSign(b.sen, !sPos),
+        cos: guardSign(b.cos, !cPos),
+        tan: b.tan === null ? null : guardSign(b.tan, !tPos)
+      };
+      if (Math.abs(b.cos) === 0 && b.cos === '0') val.cos = '0';
+      if (b.tan !== null && (b.tan === '0' || Math.abs(b.tan) === 0)) val.tan = '0';
+      return val;
+    }
+
+    const RECIP = {
+      '1/2': { csc: '2', sec: '2', cot: null },
+      '−1/2': { csc: '−2', sec: '−2', cot: null },
+      '√2/2': { csc: '√2', sec: '√2', cot: null },
+      '−√2/2': { csc: '−√2', sec: '−√2', cot: null },
+      '√3/2': { csc: '2√3/3', sec: null, cot: null },
+      '−√3/2': { csc: '−2√3/3', sec: null, cot: null },
+      '1': { csc: '1', sec: '1', cot: '1' },
+      '−1': { csc: '−1', sec: '−1', cot: '−1' },
+      '0': { csc: null, sec: null, cot: null }
+    };
+
+    function recipOf(exact) {
+      if (!exact) return { csc: null, sec: null, cot: null };
+      const c = RECIP[exact.cos] || {};
+      const s = RECIP[exact.sen] || {};
+      let cot = null;
+      if (exact.tan === '1' || exact.tan === '−1') cot = exact.tan;
+      else if (exact.tan === '√3/3' || exact.tan === '−√3/3') cot = (exact.tan === '√3/3') ? '√3' : '−√3';
+      else if (exact.tan === '√3' || exact.tan === '−√3') cot = (exact.tan === '√3') ? '√3/3' : '−√3/3';
+      else if (Math.abs(+exact.sen.replace('−', '-')) < 1e-12) cot = null;
+      return { csc: (s.csc !== undefined ? s.csc : null), sec: (c.sec !== undefined ? c.sec : null), cot: cot };
     }
 
     function stepsBlock(steps, answer) {
       let h = '<div class="steps"><div class="steps-title">Modo de fazer — passo a passo</div><ol>';
       steps.forEach(function (s) { h += '<li>' + s + '</li>'; });
       h += '</ol>';
-      if (answer) h += '<div class="answer"><strong>Resposta (arredondado a 4 casas):</strong> ' + answer + '</div>';
+      if (answer) h += '<div class="answer"><strong>Resposta (arredondada a 4 casas):</strong> ' + answer + '</div>';
       h += '</div>';
       return h;
+    }
+
+    function sanitize(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
     }
 
     function convertDegToRad() {
       const degVal = parseFloat(document.getElementById('input-deg').value);
       const outputElem = document.getElementById('explain-deg');
-
-      if (isNaN(degVal)) {
-        outputElem.innerHTML = "Digite um valor para calcular a conversão.";
-        return;
-      }
+      if (isNaN(degVal)) { outputElem.innerHTML = 'Digite um valor para calcular a conversão.'; return; }
 
       const rad = degVal * (Math.PI / 180);
       const frac = piFraction(degVal);
-      const steps = [];
-      steps.push(`Fórmula de conversão: <code>rad = graus × (π / 180)</code>`);
-      steps.push(`Substituição: <code>rad = ${n(degVal)} × (π / 180) = ${n(degVal)}π / 180</code>`);
+      const steps = [
+        'Fórmula de conversão: <code>rad = graus × (π / 180)</code>',
+        `Substituição: <code>rad = ${n(degVal)} × (π / 180) = ${n(degVal)}π / 180</code>`
+      ];
       if (frac !== null && frac !== '0') {
         const g = gcd(degVal, 180);
-        steps.push(`Simplifique a fração ${n(degVal)}/180 dividindo por ${g}: <code>${frac} rad</code>`);
+        steps.push(`Simplifique a fração ${n(degVal)}/180 dividindo numerador e denominador por ${g}: <code>${frac} rad</code>`);
       } else if (frac === '0') {
-        steps.push(`O ângulo é nulo: <code>0 rad</code>`);
+        steps.push('O ângulo é nulo: <code>0 rad</code>');
       } else {
         steps.push(`Forma decimal em π: <code>${(degVal / 180).toFixed(4)}π rad</code>`);
       }
-      steps.push(`Valor numérico: <code>${n(degVal)} × 0.0174533 ≈ ${fmt(rad)} rad</code>`);
+      steps.push(`Valor numérico: <code>${n(degVal)} × 0.0174532925 ≈ ${fmt(rad)} rad</code>`);
 
       const answer = `${n(degVal)}° = ${fmt(rad)} rad${frac && frac !== '0' ? ' (= ' + frac + ')' : ''}`;
+      const quad = quadrantOf(degVal);
+      const ex = exactOf(degVal);
+      let extra = '';
+      if (ex && ex.sen && ex.cos) {
+        extra = ` — e os valores notáveis são <code>sen = ${ex.sen}</code>, <code>cos = ${ex.cos}</code>, <code>tan = ${ex.tan === null ? 'não definida' : ex.tan}</code>`;
+      }
       outputElem.innerHTML =
-        `<strong>Resultado:</strong> ${answer}<br><br>` +
+        `<strong>Resultado:</strong> ${answer}${extra}<br><br>` +
         stepsBlock(steps, answer) +
-        `<p class="explain"><strong>Por que funciona?</strong> Uma volta completa na circunferência mede 360° e equivale exatamente a 2π radianos. Simplificando essa igualdade, 180° equivale a π radianos. Por isso, para converter graus em radianos multiplicamos por (π / 180).</p>`;
+        `<p class="explain"><strong>Por que funciona?</strong> Uma volta completa mede 360° e equivale a 2π radianos; simplificando, 180° = π. Por isso multiplicamos graus por (π / 180). O ângulo fica no <strong>${QUAD_NAMES[quad]}</strong>.</p>`;
     }
 
     function convertRadToDeg() {
       const radVal = parseFloat(document.getElementById('input-rad').value);
       const outputElem = document.getElementById('explain-rad');
+      if (isNaN(radVal)) { outputElem.innerHTML = 'Digite um valor para calcular a conversão.'; return; }
 
-      if (isNaN(radVal)) {
-        outputElem.innerHTML = "Digite um valor para calcular a conversão.";
-        return;
-      }
-      // Corrre deg
       const deg = radVal * (180 / Math.PI);
       const steps = [
-        `Fórmula de conversão: <code>graus = rad × (180 / π)</code>`,
-        `Fator de conversão: <code>180 / π ≈ 57.2958</code>`,
+        'Fórmula de conversão: <code>graus = rad × (180 / π)</code>',
+        'Fator de conversão: <code>180 / π ≈ 57.2958</code>',
         `Substituição: <code>graus = ${n(radVal)} × 57.2958 ≈ ${fmt(deg)}°</code>`
       ];
       const frac = piFraction(deg);
@@ -710,409 +843,223 @@
       outputElem.innerHTML =
         `<strong>Resultado:</strong> ${answer}<br><br>` +
         stepsBlock(steps, answer) +
-        `<p class="explain"><strong>Por que funciona?</strong> O radiano é o ângulo central cujo arco mede exatamente o raio. Como a meia-volta contém π radianos e equivale a 180°, um radiano vale 180/π graus. Assim, basta multiplicar os radianos por (180 / π).</p>`;
+        `<p class="explain"><strong>Por que funciona?</strong> O radiano é o ângulo central cujo arco mede exatamente o raio. Como π radianos equivalem a 180°, um radiano vale 180/π graus: multiplique os radianos por (180/π).</p>`;
     }
 
-    // Ocidente,só tem canalha
-    function calcRightTriangle() {
-      let co = parseFloat(document.getElementById('tr-co').value);
-      let ca = parseFloat(document.getElementById('tr-ca').value);
-      let hip = parseFloat(document.getElementById('tr-hip').value);
-      const out = document.getElementById('res-tr');
+    function buildNotableTable() {
+      const angles = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180,
+        195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345, 360];
+      let rows = '';
+      angles.forEach(function (a) {
+        const ex = exactOf(a);
+        const sv = Math.sin(toRad(a)), cv = Math.cos(toRad(a));
+        const tv = Math.abs(cv) > 1e-12 ? sv / cv : NaN;
+        const sec = Math.abs(cv) > 1e-12 ? 1 / cv : NaN;
+        const csc = Math.abs(sv) > 1e-12 ? 1 / sv : NaN;
+        const cot = Math.abs(sv) > 1e-12 ? cv / sv : NaN;
+        const fv = v => Number.isNaN(v) ? '—' : fmt(v);
+        const cell = (exv, dec) => exv === null ? '<strong>não definida</strong>' : `<strong>${exv}</strong><small>${fv(dec)}</small>`;
+        const rec = ex ? recipOf(ex) : { csc: null, sec: null, cot: null };
+        rows += `<tr>
+          <td><strong>${a}°</strong><small>${piFraction(a)} rad</small></td>
+          <td>${cell(ex ? ex.sen : null, sv)}</td>
+          <td>${cell(ex ? ex.cos : null, cv)}</td>
+          <td>${cell(ex ? ex.tan : null, tv)}</td>
+          <td>${cell(rec.sec, sec)}</td>
+          <td>${cell(rec.csc, csc)}</td>
+          <td>${cell(rec.cot, cot)}</td>
+        </tr>`;
+      });
+      const body = document.getElementById('notable-body');
+      if (body) body.innerHTML = rows;
+    }
 
-      const known = [];
-      if (!isNaN(co)) known.push(['a (cateto oposto)', co]);
-      if (!isNaN(ca)) known.push(['b (cateto adjacente)', ca]);
-      if (!isNaN(hip)) known.push(['c (hipotenusa)', hip]);
+    function chip(text, color) {
+      return `<span class="vchip" style="color:${color};border-color:${color}">${text}</span>`;
+    }
 
-      if (known.length < 2) {
-        out.innerHTML = "Insira pelo menos duas medidas válidas.";
-        return;
-      }
-      if (known.some(p => p[1] <= 0)) {
-        out.innerHTML = "Os lados devem ser maiores que zero.";
-        return;
-      }
+    const angCol = '#7c3aed', senCol = '#e11d48', cosCol = '#2563eb', tanCol = '#d97706', hipCol = '#059669';
 
-      let mode;
-      if (!isNaN(co) && !isNaN(ca)) {
-        if (!isNaN(hip)) known.pop(); // recalculamos c por Pitágoras
-        hip = Math.sqrt(co * co + ca * ca);
-        mode = 'hip';
-      } else if (!isNaN(co) && !isNaN(hip)) {
-        if (co >= hip) { out.innerHTML = "O cateto não pode ser maior ou igual à hipotenusa. Verifique os valores."; return; }
-        ca = Math.sqrt(hip * hip - co * co);
-        mode = 'ca';
-      } else {
-        if (ca >= hip) { out.innerHTML = "O cateto não pode ser maior ou igual à hipotenusa. Verifique os valores."; return; }
-        co = Math.sqrt(hip * hip - ca * ca);
-        mode = 'co';
-      }
-
+    function finalizeAndDraw(co, ca, hip, stepsArr, answerExtra) {
       const angA = toDeg(Math.asin(co / hip));
       const angB = 90 - angA;
       const area = (co * ca) / 2;
       const peri = co + ca + hip;
+      lastTri = { co: co, ca: ca, hip: hip, angA: angA };
+      drawRightTriangle();
+      return { angA: angA, angB: angB, area: area, peri: peri };
+    }
 
+    function computeRightFrom2(coV, caV, hipV) {
+      let co = coV, ca = caV, hip = hipV;
+      let mode;
+      if (!isNaN(co) && !isNaN(ca)) {
+        if (!isNaN(hip)) hipV = NaN;
+        hip = Math.sqrt(co * co + ca * ca);
+        mode = 'hip';
+      } else if (!isNaN(co) && !isNaN(hip)) {
+        if (co >= hip) return { err: 'O cateto não pode ser maior ou igual à hipotenusa. Verifique os valores.' };
+        ca = Math.sqrt(hip * hip - co * co);
+        mode = 'ca';
+      } else if (!isNaN(ca) && !isNaN(hip)) {
+        if (ca >= hip) return { err: 'O cateto não pode ser maior ou igual à hipotenusa. Verifique os valores.' };
+        co = Math.sqrt(hip * hip - ca * ca);
+        mode = 'co';
+      } else {
+        return { err: 'Preencha pelo menos duas medidas válidas.' };
+      }
+      if (![co, ca, hip].every(x => x > 0)) return { err: 'Os lados devem ser maiores que zero.' };
+      const known = [];
+      if (!isNaN(coV)) known.push(['a (cateto oposto)', coV]);
+      if (!isNaN(caV)) known.push(['b (cateto adjacente)', caV]);
+      if (!isNaN(hipV)) known.push(['c (hipotenusa)', hipV]);
+      return { co: co, ca: ca, hip: hip, mode: mode, known: known };
+    }
+
+    function buildRightSteps(res) {
+      const co = res.co, ca = res.ca, hip = res.hip, mode = res.mode;
       const steps = [];
-      steps.push(`Identifique os dados: ${known.map(p => `${p[0]} = ${n(p[1])}`).join(', ')}.`);
+      if (res.known.length) steps.push(`Identifique os dados: ${res.known.map(p => `${p[0]} = ${n(p[1])}`).join(', ')}.`);
       if (mode === 'hip') {
-        steps.push(`Aplique o Teorema de Pitágoras: <code>c² = a² + b²</code>`);
+        steps.push('Aplique o Teorema de Pitágoras: <code>c² = a² + b²</code>');
         steps.push(`Substituição: <code>c² = ${n(co)}² + ${n(ca)}² = ${n(co * co)} + ${n(ca * ca)} = ${n(co * co + ca * ca)}</code>`);
         steps.push(`Extraia a raiz quadrada: <code>c = √${n(co * co + ca * ca)} ≈ ${fmt(hip)}</code>`);
       } else if (mode === 'ca') {
-        steps.push(`Aplique Pitágoras e isole o cateto adjacente: <code>b² = c² − a²</code>`);
+        steps.push('Aplique Pitágoras e isole o cateto adjacente: <code>b² = c² − a²</code>');
         steps.push(`Substituição: <code>b² = ${n(hip)}² − ${n(co)}² = ${n(hip * hip)} − ${n(co * co)} = ${n(hip * hip - co * co)}</code>`);
         steps.push(`Extraia a raiz: <code>b = √${n(hip * hip - co * co)} ≈ ${fmt(ca)}</code>`);
       } else {
-        steps.push(`Aplique Pitágoras e isole o cateto oposto: <code>a² = c² − b²</code>`);
+        steps.push('Aplique Pitágoras e isole o cateto oposto: <code>a² = c² − b²</code>');
         steps.push(`Substituição: <code>a² = ${n(hip)}² − ${n(ca)}² = ${n(hip * hip)} − ${n(ca * ca)} = ${n(hip * hip - ca * ca)}</code>`);
         steps.push(`Extraia a raiz: <code>a = √${n(hip * hip - ca * ca)} ≈ ${fmt(co)}</code>`);
       }
-      steps.push(`Ângulo α (oposto ao cateto a): <code>sen(α) = a / c</code> → <code>α = arcsen(${n(co)} / ${fmt(hip)}) = arcsen(${fmt(co / hip)})</code>`);
-      steps.push(`<code>α ≈ ${fmt(angA)}°</code>`);
-      steps.push(`Ângulo β (complementar): <code>β = 90° − α ≈ ${fmt(angB)}°</code>`);
-      steps.push(`Área: <code>A = (a · b) / 2 = (${n(co)} × ${n(ca)}) / 2 = ${fmt(area)}</code>`);
-      steps.push(`Verificação: <code>a² + b² = ${n(co * co)} + ${n(ca * ca)} = ${n(hip * hip)} = c²</code> e <code>α + β = ${fmt(angA)}° + ${fmt(angB)}° = 90°</code> — consistente.`);
-
-      const answer = `a = ${fmt(co)} | b = ${fmt(ca)} | c = ${fmt(hip)} | α = ${fmt(angA)}° | β = ${fmt(angB)}° | área = ${fmt(area)} | perímetro = ${fmt(peri)}`;
-      out.innerHTML = stepsBlock(steps, answer) +
-        `<p class="explain">A hipotenusa é sempre o maior lado e fica oposta ao ângulo reto. O seno relaciona o cateto oposto com a hipotenusa; o cosseno, o cateto adjacente. Os dois ângulos agudos são sempre complementares (somam 90°).</p>`;
-
-      lastTri = { co, ca, hip, angA };
-      drawRightTriangle();
-      trackAction("Calculou elementos do triângulo retângulo");
+      return { steps: steps, co: co, ca: ca, hip: hip };
     }
 
-    // Eu uso o Arch Linux by the way
-    function calcDegRadArc() {
-      const deg = parseFloat(document.getElementById('conv-deg').value);
-      if (isNaN(deg)) return;
-
-      const rad = toRad(deg);
-      const frac = piFraction(deg);
-      const voltas = Math.floor(deg / 360);
-      const resto = reduceDeg(deg);
-      const quad = quadrantOf(deg);
-      const sg = SIGNS[quad];
-      const fracResto = piFraction(resto);
-
-      const steps = [
-        `Divida o ângulo por 360° para contar as voltas: <code>${n(deg)}° ÷ 360° = ${fmt(deg / 360, 4)}</code>`,
-        `Decomposição (arredondando o quociente para baixo): <code>${n(deg)}° = (${voltas}) × 360° + ${n(resto)}°</code>`,
-        `Voltas completas: <strong>${voltas} volta(s)</strong>${voltas < 0 ? ' (negativas: sentido horário)' : ' (sentido anti-horário)'}.`,
-        `Arco no primeiro giro (0° a 360°): <strong>${n(resto)}°</strong> — é ele que determina a posição final do ponto.`,
-        `Quadrante: <code>${n(resto)}°</code> está no <strong>${quad}º quadrante</strong> (sen ${sg.sen}, cos ${sg.cos}, tan ${sg.tan}).`,
-        `Em radianos: <code>${n(deg)}° × π/180 = ${frac ? frac + ' ≈ ' : ''}${fmt(rad)} rad</code>; o arco reduzido equivale a <code>${fracResto ? fracResto + ' ≈ ' : ''}${fmt(toRad(resto))} rad</code>.`
-      ];
-
-      const answer = `${voltas} volta(s) + ${fmt(resto, 2)}° no ${quad}º quadrante | ${fmt(rad)} rad${frac && frac !== '0' ? ' (' + frac + ')' : ''}`;
-      document.getElementById('res-conv').innerHTML = stepsBlock(steps, answer);
-
-      trackAction(`Analisou giro do ângulo de ${deg}°`);
+    function addSohSteps(steps, co, ca, hip, angA) {
+      steps.push(`SOH–CAH–TOA: <code>sen α = CO/h = ${n(co)}/${fmt(hip)} = ${fmt(co / hip)}</code>`);
+      steps.push(`<code>cos α = CA/h = ${n(ca)}/${fmt(hip)} = ${fmt(ca / hip)}</code>`);
+      steps.push(`<code>tan α = CO/CA = ${n(co)}/${n(ca)} = ${fmt(co / ca)}</code>`);
+      const ex = exactOf(angA);
+      if (ex && ex.sen) {
+        steps.push(`Como α = ${fmt(angA, 2)}° é notável: <code>sen α = ${ex.sen}</code>, <code>cos α = ${ex.cos}</code>, <code>tan α = ${ex.tan === null ? 'não definida' : ex.tan}</code> — confere com as razões acima.`);
+      }
+      return steps;
     }
 
-    // Os 6 elementos da natureza
-    function calcAllTrig() {
-      const deg = parseFloat(document.getElementById('all-angle').value);
-      const out = document.getElementById('res-all');
-      if (isNaN(deg)) { out.innerHTML = 'Digite um ângulo em graus.'; return; }
-
-      const r = toRad(deg);
-      const s = Math.sin(r), c = Math.cos(r);
-      const t = Math.abs(c) > 1e-12 ? s / c : null;
-      const sec = Math.abs(c) > 1e-12 ? 1 / c : null;
-      const csc = Math.abs(s) > 1e-12 ? 1 / s : null;
-      const cot = Math.abs(s) > 1e-12 ? c / s : null;
-
-      const rd = reduceDeg(deg);
-      const quad = quadrantOf(deg);
-      const ref = refAngle(deg);
-      const sg = SIGNS[quad];
-      const frac = piFraction(deg);
-      const exact = Number.isInteger(deg) ? NOTAVEL[rd] : null;
-
-      const fv = v => v === null ? 'não definida' : fmt(v);
-
-      let refTxt;
-      if (quad === 1) refTxt = `Ângulo de referência: o próprio ângulo, <code>${fmt(rd, 2)}°</code> (1º quadrante).`;
-      else if (quad === 2) refTxt = `Ângulo de referência: <code>180° − ${fmt(rd, 2)}° = ${fmt(ref, 2)}°</code>`;
-      else if (quad === 3) refTxt = `Ângulo de referência: <code>${fmt(rd, 2)}° − 180° = ${fmt(ref, 2)}°</code>`;
-      else refTxt = `Ângulo de referência: <code>360° − ${fmt(rd, 2)}° = ${fmt(ref, 2)}°</code>`;
-
-      const steps = [
-        `Converta para radianos: <code>${n(deg)}° × π/180 = ${frac ? frac + ' ≈ ' : ''}${fmt(r)} rad</code>`,
-        `Localize o ângulo: reduzido ao 1º giro, <code>${n(deg)}° → ${fmt(rd, 2)}°</code>, no <strong>${quad}º quadrante</strong>, onde sen é ${sg.sen}, cos é ${sg.cos} e tan é ${sg.tan}.`,
-        refTxt,
-        `Seno: <code>sen(${n(deg)}°) = ${fv(s)}</code>${exact && exact.sen ? ` — forma exata: <code>${exact.sen}</code>` : ''}`,
-        `Cosseno: <code>cos(${n(deg)}°) = ${fv(c)}</code>${exact && exact.cos ? ` — forma exata: <code>${exact.cos}</code>` : ''}`,
-        t === null
-          ? `Tangente: <strong>não definida</strong> — <code>cos(${n(deg)}°) = 0</code> e a divisão sen/cos não existe.`
-          : `Tangente: <code>tan = sen / cos = ${fmt(s)} / ${fmt(c)} = ${fmt(t)}</code>${exact && exact.tan ? ` — forma exata: <code>${exact.tan}</code>` : ''}`,
-        `Recíprocas: <code>sec = 1/cos${sec === null ? ' = não definida' : ' = ' + fmt(sec)}</code> | <code>csc = 1/sen${csc === null ? ' = não definida' : ' = ' + fmt(csc)}</code> | <code>cot = cos/sen${cot === null ? ' = não definida' : ' = ' + fmt(cot)}</code>`,
-        `Verificação (identidade fundamental): <code>sen² + cos² = ${fmt(s * s)} + ${fmt(c * c)} = ${fmt(s * s + c * c)} ≈ 1</code> — confere.`
-      ];
-
-      const rows = [
-        ['sen(θ)', s, exact ? exact.sen : null],
-        ['cos(θ)', c, exact ? exact.cos : null],
-        ['tan(θ)', t, exact ? exact.tan : null],
-        ['sec(θ) = 1/cos', sec, null],
-        ['csc(θ) = 1/sen', csc, null],
-        ['cot(θ) = cos/sen', cot, null]
-      ];
-      let tbl = '<table class="mini-table"><tr><th>função</th><th>valor</th><th>forma exata</th></tr>';
-      rows.forEach(function (row) {
-        const ex = row[2] === null || row[2] === undefined ? (row[1] === null ? 'não definida' : '—') : row[2];
-        tbl += `<tr><td>${row[0]}</td><td><strong>${fv(row[1])}</strong></td><td>${ex}</td></tr>`;
-      });
-      tbl += '</table>';
-
-      out.innerHTML = tbl + stepsBlock(steps, null) +
-        `<p class="explain">Regra dos sinais: 1º Q — todos positivos; 2º Q — só o seno; 3º Q — só a tangente; 4º Q — só o cosseno. O ângulo de referência permite usar a tabela de notáveis em qualquer quadrante.</p>`;
-
-      trackAction(`Calculou as 6 funções trigonométricas de ${deg}°`);
+    function finishTriangleOutput(res, extraTags) {
+      const built = buildRightSteps(res);
+      const fin = finalizeAndDraw(built.co, built.ca, built.hip, [], '');
+      const steps = addSohSteps(built.steps, built.co, built.ca, built.hip, fin.angA);
+      steps.push(`Ângulo α (oposto ao cateto a): <code>sen(α) = a/c</code> → <code>α = arcsen(${fmt(built.co / built.hip)}) = ${fmt(fin.angA)}° ≈ ${fmt(fin.angA)}°</code>`);
+      steps.push(`Ângulo β (complementar): <code>β = 90° − α ≈ ${fmt(fin.angB)}°</code>`);
+      steps.push(`Área: <code>A = (a · b) / 2 = (${n(built.co)} × ${n(built.ca)}) / 2 = ${fmt(fin.area)}</code>`);
+      steps.push(`Perímetro: <code>a + b + c = ${fmt(fin.peri)}</code>`);
+      const intCheck = Math.abs(built.co * built.co + built.ca * built.ca - built.hip * built.hip) < 1e-9;
+      if (intCheck) steps.push(`Verificação de Pitágoras: <code>${n(built.co)}² + ${n(built.ca)}² = ${n(built.hip)}²</code> — <span class="ok">ternos coerentes, triângulo retângulo confirmado.</span>`);
+      const answer = `a = ${fmt(built.co)} | b = ${fmt(built.ca)} | c = ${fmt(built.hip)} | α = ${fmt(fin.angA)}° | β = ${fmt(fin.angB)}° | área = ${fmt(fin.area)} | perímetro = ${fmt(fin.peri)}`;
+      const exactTriple = Number.isInteger(built.co) && Number.isInteger(built.ca) && Number.isInteger(built.hip);
+      const tag = exactTriple && intCheck ? ' <span class="badge badge-ok">TERNO PITAGÓRICO</span>' : '';
+      return stepsBlock(steps, answer) + tag +
+        (`${extraTags || ''}<p class="explain">A hipotenusa é sempre o maior lado e fica oposta ao ângulo reto. As três razões do triângulo — CO/h, CA/h e CO/CA — são exatamente seno, cosseno e tangente de α (veja a seção SOH–CAH–TOA).</p>`);
     }
 
-    // Lei de ferrar matematico
-    function calcLaws() {
-      const a = parseFloat(document.getElementById('law-a').value);
-      const b = parseFloat(document.getElementById('law-b').value);
-      const Cdeg = parseFloat(document.getElementById('law-C').value);
-      const out = document.getElementById('res-laws');
-
-      if (isNaN(a) || isNaN(b) || isNaN(Cdeg)) { out.innerHTML = 'Preencha os dois lados e o ângulo entre eles.'; return; }
-      if (a <= 0 || b <= 0) { out.innerHTML = 'Os lados devem ser maiores que zero.'; return; }
-      if (Cdeg <= 0 || Cdeg >= 180) { out.innerHTML = 'O ângulo C deve estar entre 0° e 180° (exclusivo).'; return; }
-
-      const sol = lawsSolve(a, b, Cdeg);
-      const { c, A, B, area } = sol;
-      const cosC = Math.cos(toRad(Cdeg));
-      const senC = Math.sin(toRad(Cdeg));
-      const reta = Math.abs(cosC) < 1e-12;
-
-      const steps = [
-        `Dados: <code>a = ${n(a)}</code>, <code>b = ${n(b)}</code>, <code>C = ${n(Cdeg)}°</code> (ângulo formado entre os lados a e b).`,
-        `Lei dos Cossenos: <code>c² = a² + b² − 2·a·b·cos(C)</code>${reta ? ' — como C = 90°, cos(C) = 0 e a lei se reduz ao Teorema de Pitágoras.' : ''}`,
-        `Substituição: <code>c² = ${n(a)}² + ${n(b)}² − 2 · ${n(a)} · ${n(b)} · cos(${n(Cdeg)}°)</code>`,
-        `<code>cos(${n(Cdeg)}°) ≈ ${fmt(cosC)}</code> → <code>c² = ${n(a * a)} + ${n(b * b)} − ${fmt(2 * a * b * cosC)} = ${fmt(c * c)}</code>`,
-        `<code>c = √${fmt(c * c)} ≈ ${fmt(c)}</code>`,
-        `Ângulo A (oposto ao lado a), também pela Lei dos Cossenos: <code>cos(A) = (b² + c² − a²) / (2·b·c) = (${n(b * b)} + ${fmt(c * c)} − ${n(a * a)}) / (2 × ${n(b)} × ${fmt(c)})</code>`,
-        `<code>cos(A) ≈ ${fmt(sol.cosA)}</code> → <code>A = arccos(${fmt(sol.cosA)}) ≈ ${fmt(A)}°</code>`,
-        `Soma interna dos ângulos: <code>B = 180° − A − C ≈ ${fmt(B)}°</code>`,
-        `Área: <code>A_tri = (a · b · sen C) / 2 = (${n(a)} × ${n(b)} × ${fmt(senC)}) / 2 ≈ ${fmt(area)}</code>`,
-        `Verificação (Lei dos Senos): <code>a / sen(A) = ${n(a)} / ${fmt(Math.sin(toRad(A)))} = ${fmt(a / Math.sin(toRad(A)))}</code> e <code>c / sen(C) = ${fmt(c)} / ${fmt(senC)} = ${fmt(c / senC)}</code> — razões iguais, e <code>A + B + C ≈ ${fmt(A)}° + ${fmt(B)}° + ${n(Cdeg)}° = 180°</code> — confere.`
-      ];
-
-      const answer = `c = ${fmt(c)} | A ≈ ${fmt(A)}° | B ≈ ${fmt(B)}° | área = ${fmt(area)}`;
-      out.innerHTML = stepsBlock(steps, answer) +
-        `<p class="explain">A Lei dos Cossenos generaliza Pitágoras: quando o ângulo é reto, o termo <code>−2·a·b·cos(C)</code> desaparece. O ângulo oposto ao maior lado pode ser obtuso — por isso usamos arccos (que trabalha entre 0° e 180°) em vez de arcsen.</p>`;
-
-      lastLaw = { a, b, Cdeg, c, A, B };
-      drawLawTriangle();
-      trackAction("Calculou a Lei dos Cossenos");
+    function calcRightTriangle() {
+      const coV = parseFloat(document.getElementById('tr-co').value);
+      const caV = parseFloat(document.getElementById('tr-ca').value);
+      const hipV = parseFloat(document.getElementById('tr-hip').value);
+      const out = document.getElementById('res-tr');
+      const res = computeRightFrom2(coV, caV, hipV);
+      if (res.err) { out.innerHTML = res.err; return; }
+      out.innerHTML = finishTriangleOutput(res, '');
+      trackAction('Calculou elementos do triângulo retângulo');
     }
 
-    // I use Arch btw
-    function calcAddArcs() {
-      const Adeg = parseFloat(document.getElementById('add-A').value) || 0;
-      const Bdeg = parseFloat(document.getElementById('add-B').value) || 0;
-      const out = document.getElementById('res-add');
-
-      const Ar = toRad(Adeg), Br = toRad(Bdeg);
-      const sA = Math.sin(Ar), cA = Math.cos(Ar), sB = Math.sin(Br), cB = Math.cos(Br);
-      const tA = Math.abs(cA) > 1e-12 ? sA / cA : null;
-      const tB = Math.abs(cB) > 1e-12 ? sB / cB : null;
-
-      const sinSum = sA * cB + cA * sB;
-      const sinSub = sA * cB - cA * sB;
-      const cosSum = cA * cB - sA * sB;
-      const cosSub = cA * cB + sA * sB;
-      const den = tA !== null && tB !== null ? 1 - tA * tB : null;
-      const tanSum = tA !== null && tB !== null && Math.abs(den) > 1e-12 ? (tA + tB) / den : null;
-
-      const steps = [
-        `Valores de partida: <code>sen A = ${fmt(sA)}</code>, <code>cos A = ${fmt(cA)}</code>, <code>sen B = ${fmt(sB)}</code>, <code>cos B = ${fmt(cB)}</code>.`,
-        `Seno da soma: <code>sen(A+B) = sen A·cos B + cos A·sen B = ${fmt(sA)} × ${fmt(cB)} + ${fmt(cA)} × ${fmt(sB)} = ${fmt(sA * cB)} + ${fmt(cA * sB)} = ${fmt(sinSum)}</code>`,
-        `Seno da diferença: <code>sen(A−B) = sen A·cos B − cos A·sen B = ${fmt(sA * cB)} − ${fmt(cA * sB)} = ${fmt(sinSub)}</code>`,
-        `Cosseno da soma: <code>cos(A+B) = cos A·cos B − sen A·sen B = ${fmt(cA * cB)} − ${fmt(sA * sB)} = ${fmt(cosSum)}</code>`,
-        `Cosseno da diferença: <code>cos(A−B) = cos A·cos B + sen A·sen B = ${fmt(cA * cB)} + ${fmt(sA * sB)} = ${fmt(cosSub)}</code>`,
-        tanSum === null
-          ? `Tangente da soma: <strong>não definida</strong> (algum dos ângulos tem cos = 0, ou o denominador <code>1 − tan A·tan B</code> é zero).`
-          : `Tangente da soma: <code>tan(A+B) = (tan A + tan B) / (1 − tan A·tan B) = (${fmt(tA)} + ${fmt(tB)}) / (1 − ${fmt(tA * tB)}) = ${fmt(tanSum)}</code>`,
-        `Verificação: <code>A + B = ${n(Adeg + Bdeg)}°</code> → <code>sen(${n(Adeg + Bdeg)}°) = ${fmt(Math.sin(toRad(Adeg + Bdeg)))}</code> e <code>cos(${n(Adeg + Bdeg)}°) = ${fmt(Math.cos(toRad(Adeg + Bdeg)))}</code> calculados diretamente — confere.`
-      ];
-
-      let tbl = '<table class="mini-table"><tr><th>expressão</th><th>valor</th></tr>';
-      tbl += `<tr><td>sen(A + B)</td><td><strong>${fmt(sinSum)}</strong></td></tr>`;
-      tbl += `<tr><td>sen(A − B)</td><td><strong>${fmt(sinSub)}</strong></td></tr>`;
-      tbl += `<tr><td>cos(A + B)</td><td><strong>${fmt(cosSum)}</strong></td></tr>`;
-      tbl += `<tr><td>cos(A − B)</td><td><strong>${fmt(cosSub)}</strong></td></tr>`;
-      tbl += `<tr><td>tan(A + B)</td><td><strong>${tanSum === null ? 'não definida' : fmt(tanSum)}</strong></td></tr>`;
-      tbl += '</table>';
-
-      out.innerHTML = tbl + stepsBlock(steps, null);
-      trackAction("Calculou adição e subtração de arcos");
+    function setPit(a, b, c) {
+      document.getElementById('pit-a').value = a || '';
+      document.getElementById('pit-b').value = b || '';
+      document.getElementById('pit-c').value = c || '';
     }
 
-    // I use CachyOS btw
-    function calcDoubleHalf() {
-      const deg = parseFloat(document.getElementById('double-angle').value);
-      const out = document.getElementById('res-double');
-      if (isNaN(deg)) { out.innerHTML = 'Digite um ângulo em graus.'; return; }
+    function calcPitagoras() {
+      const aV = parseFloat(document.getElementById('pit-a').value);
+      const bV = parseFloat(document.getElementById('pit-b').value);
+      const cV = parseFloat(document.getElementById('pit-c').value);
+      const out = document.getElementById('res-pit');
+      const known = [aV, bV, cV].filter(x => !isNaN(x));
 
-      const r = toRad(deg);
-      const s = Math.sin(r), c = Math.cos(r);
-      const t = Math.abs(c) > 1e-12 ? s / c : null;
-      const ha = halfAngles(deg);
+      if (known.length < 2) { out.innerHTML = 'Preencha dois dos três valores (deixe um em branco).'; return; }
+      const res = computeRightFrom2(aV, bV, cV);
+      if (res.err) { out.innerHTML = res.err; return; }
 
-      const sen2 = 2 * s * c;
-      const cos2 = c * c - s * s;
-      const cos2b = 2 * c * c - 1;
-      const cos2c = 1 - 2 * s * s;
-      const tan2 = t !== null && Math.abs(1 - t * t) > 1e-12 ? (2 * t) / (1 - t * t) : null;
+      let steps = ['Aplicando o <strong>Teorema de Pitágoras</strong>: em todo triângulo retângulo, <code>a² + b² = c²</code>, com c a hipotenusa.'];
+      const built = buildRightSteps(res);
+      steps = built.steps;
 
-      const frac = piFraction(deg);
-      const quadHalf = quadrantOf(ha.halfDeg);
+      const fin = finalizeAndDraw(built.co, built.ca, built.hip, [], '');
+      steps.push(`Seno do ângulo agudo: <code>sen α = a/c = ${fmt(built.co / built.hip)}</code>`);
+      steps.push(`Cosseno: <code>cos α = b/c = ${fmt(built.ca / built.hip)}</code>`);
+      steps.push(`Tangente: <code>tan α = a/b = ${fmt(built.co / built.ca)}</code>`);
 
-      const steps = [
-        `Converta e avalie: <code>${n(deg)}° = ${frac ? frac + ' ≈ ' : ''}${fmt(r)} rad</code> → <code>sen θ = ${fmt(s)}</code>, <code>cos θ = ${fmt(c)}</code>, <code>tan θ = ${t === null ? 'não definida' : fmt(t)}</code>.`,
-        `Arco duplo — seno: <code>sen(2θ) = 2·sen θ·cos θ = 2 × ${fmt(s)} × ${fmt(c)} = ${fmt(sen2)}</code>. Conferindo pelo ângulo dobrado: <code>2θ = ${n(2 * deg)}°</code> → <code>sen(${n(2 * deg)}°) = ${fmt(Math.sin(toRad(2 * deg)))}</code> — confere.`,
-        `Arco duplo — cosseno: <code>cos(2θ) = cos²θ − sen²θ = ${fmt(c * c)} − ${fmt(s * s)} = ${fmt(cos2)}</code>. As outras formas dão o mesmo: <code>2·cos²θ − 1 = ${fmt(cos2b)}</code> e <code>1 − 2·sen²θ = ${fmt(cos2c)}</code>.`,
-        tan2 === null
-          ? `Arco duplo — tangente: <strong>não definida</strong> (cos θ = 0 ou <code>1 − tan²θ = 0</code>, isto é, 2θ = 90° + 180°k).`
-          : `Arco duplo — tangente: <code>tan(2θ) = 2·tan θ / (1 − tan²θ) = ${fmt(2 * t)} / (1 − ${fmt(t * t)}) = ${fmt(tan2)}</code>.`,
-        `Arco metade — determine o sinal: <code>θ/2 = ${n(deg / 2)}°</code>; reduzido, <code>${fmt(ha.hs, 2)}°</code> está no <strong>${quadHalf}º quadrante</strong> → sen(θ/2) é ${ha.senSign > 0 ? 'positivo' : 'negativo'} e cos(θ/2) é ${ha.cosSign > 0 ? 'positivo' : 'negativo'}.`,
-        `Seno da metade: <code>sen(θ/2) = √((1 − cos θ)/2) = √((1 − ${fmt(c)}) / 2) = √${fmt((1 - c) / 2)} ≈ ${fmt(ha.senHalf)}</code> (com o sinal acima já aplicado).`,
-        `Cosseno da metade: <code>cos(θ/2) = ±√((1 + cos θ)/2) = √${fmt((1 + c) / 2)} ≈ ${fmt(ha.cosHalf)}</code> (sinal ${ha.cosSign > 0 ? '+' : '−'} pelo quadrante).`,
-        ha.tanHalf === null
-          ? `Tangente da metade: <strong>não definida</strong> — <code>cos θ = −1</code> faz <code>θ/2 = 90° + 180°k</code>.`
-          : `Tangente da metade (sem ambiguidade de sinal): <code>tan(θ/2) = sen θ / (1 + cos θ) = ${fmt(s)} / (1 + ${fmt(c)}) = ${fmt(ha.tanHalf)}</code>.`,
-        `Verificação: <code>sen(${n(deg / 2)}°) = ${fmt(Math.sin(toRad(deg / 2)))}</code> e <code>cos(${n(deg / 2)}°) = ${fmt(Math.cos(toRad(deg / 2)))}</code> calculados diretamente — confere.`
-      ];
-
-      const fv = v => v === null ? 'não definida' : fmt(v);
-      const answer = `sen(2θ) = ${fv(sen2)} | cos(2θ) = ${fv(cos2)} | tan(2θ) = ${fv(tan2)} | sen(θ/2) = ${fv(ha.senHalf)} | cos(θ/2) = ${fv(ha.cosHalf)} | tan(θ/2) = ${fv(ha.tanHalf)}`;
-      out.innerHTML = stepsBlock(steps, answer) +
-        `<p class="explain">As fórmulas de arco metade têm ± porque a raiz só dá o módulo: o sinal correto depende do quadrante de θ/2. Já a forma <code>tan(θ/2) = sen θ / (1 + cos θ)</code> já vem com o sinal certo.</p>`;
-
-      trackAction("Calculou arco duplo e metade");
-    }
-
-    // Primeiro nós vendemos o produto, depois cheiramos o produto, é hora do Breaking Bad
-    function calcProdTransf() {
-      const pDeg = parseFloat(document.getElementById('prod-p').value) || 0;
-      const qDeg = parseFloat(document.getElementById('prod-q').value) || 0;
-      const out = document.getElementById('res-prod');
-
-      const p = toRad(pDeg), q = toRad(qDeg);
-      const m = (pDeg + qDeg) / 2;
-      const d = (pDeg - qDeg) / 2;
-      const mR = toRad(m), dR = toRad(d);
-
-      const fSS = 2 * Math.sin(mR) * Math.cos(dR);
-      const rSS = Math.sin(p) + Math.sin(q);
-      const fSD = 2 * Math.cos(mR) * Math.sin(dR);
-      const rSD = Math.sin(p) - Math.sin(q);
-      const fCS = 2 * Math.cos(mR) * Math.cos(dR);
-      const rCS = Math.cos(p) + Math.cos(q);
-      const fCD = -2 * Math.sin(mR) * Math.sin(dR);
-      const rCD = Math.cos(p) - Math.cos(q);
-
-      const steps = [
-        `Calcule a média e a semi-diferença: <code>(p + q)/2 = ${n(m)}°</code> e <code>(p − q)/2 = ${n(d)}°</code>.`,
-        `Seno: <code>sen p + sen q = 2·sen((p+q)/2)·cos((p−q)/2) = 2 × sen(${n(m)}°) × cos(${n(d)}°) = 2 × ${fmt(Math.sin(mR))} × ${fmt(Math.cos(dR))} = ${fmt(fSS)}</code>`,
-        `Verificação direta: <code>sen(${n(pDeg)}°) + sen(${n(qDeg)}°) = ${fmt(Math.sin(p))} + ${fmt(Math.sin(q))} = ${fmt(rSS)}</code> — confere.`,
-        `Diferença de senos: <code>sen p − sen q = 2·cos((p+q)/2)·sen((p−q)/2) = 2 × ${fmt(Math.cos(mR))} × ${fmt(Math.sin(dR))} = ${fmt(fSD)}</code> (verificação direta: <code>${fmt(Math.sin(p))} − ${fmt(Math.sin(q))} = ${fmt(rSD)}</code>).`,
-        `Soma de cossenos: <code>cos p + cos q = 2·cos((p+q)/2)·cos((p−q)/2) = 2 × ${fmt(Math.cos(mR))} × ${fmt(Math.cos(dR))} = ${fmt(fCS)}</code> (verificação direta: <code>${fmt(Math.cos(p))} + ${fmt(Math.cos(q))} = ${fmt(rCS)}</code>).`,
-        `Diferença de cossenos: <code>cos p − cos q = −2·sen((p+q)/2)·sen((p−q)/2) = −2 × ${fmt(Math.sin(mR))} × ${fmt(Math.sin(dR))} = ${fmt(fCD)}</code> — note o sinal negativo. (verificação direta: <code>${fmt(Math.cos(p))} − ${fmt(Math.cos(q))} = ${fmt(rCD)}</code>).`
-      ];
-
-      let tbl = '<table class="mini-table"><tr><th>expressão</th><th>pelo produto</th><th>direto</th></tr>';
-      tbl += `<tr><td>sen p + sen q</td><td><strong>${fmt(fSS)}</strong></td><td>${fmt(rSS)}</td></tr>`;
-      tbl += `<tr><td>sen p − sen q</td><td><strong>${fmt(fSD)}</strong></td><td>${fmt(rSD)}</td></tr>`;
-      tbl += `<tr><td>cos p + cos q</td><td><strong>${fmt(fCS)}</strong></td><td>${fmt(rCS)}</td></tr>`;
-      tbl += `<tr><td>cos p − cos q</td><td><strong>${fmt(fCD)}</strong></td><td>${fmt(rCD)}</td></tr>`;
-      tbl += '</table>';
-
-      out.innerHTML = tbl + stepsBlock(steps, null);
-      trackAction("Calculou transformação em produto");
-    }
-
-    // Func vs Equacao
-    function calcEq() {
-      const k = parseFloat(document.getElementById('eq-k').value);
-      const out = document.getElementById('res-eq');
-      if (isNaN(k) || k < -1 || k > 1) {
-        out.innerHTML = "Digite um valor para k entre −1 e 1 (o seno só assume valores nesse intervalo).";
-        return;
+      let verdict;
+      const allThree = !isNaN(aV) && !isNaN(bV) && !isNaN(cV);
+      if (allThree) {
+        const okT = Math.abs(aV * aV + bV * bV - cV * cV) < 1e-9;
+        verdict = okT
+          ? '<span class="ok">VERIFICADO:</span> ' + n(aV) + '² + ' + n(bV) + '² = ' +
+            n(aV * aV) + ' + ' + n(bV * bV) + ' = ' + n(cV * cV) + ' = ' + n(cV) + '² — é um triângulo retângulo (terno pitagórico).'
+          : '<span class="err">NÃO CONFIRMA:</span> ' + n(aV) + '² + ' + n(bV) + '² = ' +
+            n(aV * aV) + ' + ' + n(bV * bV) + ' = ' + n(aV * aV + bV * bV) +
+            ' ≠ ' + n(cV * cV) + ' = ' + n(cV) + '² — com esses lados o triângulo NÃO é retângulo pelo Teorema de Pitágoras.';
+        steps.push(verdict);
+      } else {
+        const isInt = Number.isInteger(built.co) && Number.isInteger(built.ca) && Number.isInteger(built.hip);
+        verdict = isInt
+          ? '<span class="ok">Triplo pitagórico detacado: ' + n(built.co) + ', ' + n(built.ca) + ', ' + n(built.hip) + '.</span>'
+          : 'Os lados foram calculados por Pitágoras (a² + b² = c²), então o triângulo é retângulo por construção.';
+        steps.push(verdict);
       }
 
-      const x1p = toDeg(Math.asin(k));
-      const x1 = reduceDeg(x1p);
-      const x2 = reduceDeg(180 - x1p);
-      const unique = Math.abs(x1 - x2) < 1e-9 || Math.abs(Math.abs(x1 - x2) - 360) < 1e-9;
-      const f1 = piFraction(x1), f2 = piFraction(x2);
-
-      const steps = [
-        `A equação já está isolada: <code>sen(x) = ${n(k)}</code>, com <code>x</code> em graus.`,
-        `Valor principal: <code>x = arcsen(${n(k)})</code>. A função arcsen devolve valores apenas entre −90° e 90°: <code>arcsen(${n(k)}) = ${fmt(x1p)}°</code>.`,
-        `Simetria do seno: <code>sen(180° − x) = sen(x)</code>. Logo a segunda família de soluções é <code>180° − ${fmt(x1p)}° = ${fmt(180 - x1p)}°</code>.`,
-        unique
-          ? `Como k = ±1, as duas famílias coincidem: há apenas uma solução por volta, <code>x = ${fmt(x1)}°</code>.`
-          : `Soluções na primeira volta (0° a 360°): <code>x₁ = ${fmt(x1)}°</code> (equivale ao valor principal ${fmt(x1p)}°) e <code>x₂ = ${fmt(x2)}°</code>.`,
-        `Solução geral (todas as voltas): <code>x = ${fmt(x1)}° + 360°·k ou x = ${fmt(x2)}° + 360°·k, com k inteiro</code>.`,
-        `Em radianos: <code>x = ${f1 ? f1 + ' ≈ ' + fmt(toRad(x1)) : fmt(toRad(x1))} + 2kπ ou x = ${f2 ? f2 + ' ≈ ' + fmt(toRad(x2)) : fmt(toRad(x2))} + 2kπ</code>.`,
-        `Verificação: <code>sen(${fmt(x1)}°) = ${fmt(Math.sin(toRad(x1)))}</code> e <code>sen(${fmt(x2)}°) = ${fmt(Math.sin(toRad(x2)))}</code>, ambos ≈ ${n(k)} — confere.`
-      ];
-
-      const answer = unique
-        ? `x = ${fmt(x1)}° + 360°·k (k ∈ ℤ) | em rad: ${f1 ? f1 : fmt(toRad(x1))} + 2kπ`
-        : `x₁ = ${fmt(x1)}° e x₂ = ${fmt(x2)}° na 1ª volta | geral: x = ${fmt(x1)}° + 360°·k ou x = ${fmt(x2)}° + 360°·k (k ∈ ℤ)`;
-
-      out.innerHTML = stepsBlock(steps, answer) +
-        `<p class="explain">Toda equação <code>sen(x) = k</code> tem duas famílias de soluções porque o seno repete o mesmo valor em dois pontos do círculo (simétricos em relação ao eixo y) e a cada volta completa.</p>`;
-
-      trackAction(`Resolveu a equação sen(x) = ${k}`);
+      const ans = `a = ${fmt(built.co)} | b = ${fmt(built.ca)} | c = ${fmt(built.hip)} | α = ${fmt(fin.angA, 2)}° | β = ${fmt(fin.angB, 2)}° | área = ${fmt(fin.area)}`;
+      out.innerHTML = stepsBlock(steps, ans) +
+        (allThree ? '' : '') +
+        `<p class="explain">O Teorema de Pitágoras vale <strong>somente</strong> para triângulos retângulos. Se os três lados são conhecidos, a igualdade a² + b² = c² é a <em>verificação</em> de que o triângulo é retângulo.</p>`;
+      trackAction('Usou o Teorema de Pitágoras');
     }
 
-    // Bora fumar um triangulo
-    function calcCircleGeo() {
-      const r = parseFloat(document.getElementById('geo-r').value);
-      const a = parseFloat(document.getElementById('geo-a').value);
-      const out = document.getElementById('res-geo');
-      if (isNaN(r) || isNaN(a)) { out.innerHTML = 'Preencha o raio e o ângulo central.'; return; }
-      if (r <= 0) { out.innerHTML = 'O raio deve ser maior que zero.'; return; }
-      if (a < 0) { out.innerHTML = 'O ângulo central não pode ser negativo.'; return; }
+    function calcSoh() {
+      const ang = parseFloat(document.getElementById('soh-angle').value) || 30;
+      const hip = parseFloat(document.getElementById('soh-hip').value) || 10;
+      document.getElementById('soh-angle-label').textContent = 'α = ' + ang + '°';
+      document.getElementById('soh-hip-label').textContent = 'h = ' + hip;
+      const rad = toRad(ang);
+      const co = hip * Math.sin(rad);
+      const ca = hip * Math.cos(rad);
+      lastTri = { co: co, ca: ca, hip: hip, angA: ang };
+      drawSohTriangle();
 
-      const arad = toRad(a);
-      const arcLen = arad * r;
-      const sectorArea = 0.5 * r * r * arad;
-      const chord = 2 * r * Math.sin(arad / 2);
-      const segArea = (r * r / 2) * (arad - Math.sin(arad));
-      const peri = arcLen + 2 * r;
-      const frac = piFraction(a);
-
+      const ex = exactOf(ang);
+      const senEx = ex ? ex.sen : null;
+      const cosEx = ex ? ex.cos : null;
+      const tanEx = ex ? ex.tan : null;
+      const out = document.getElementById('res-soh');
       const steps = [
-        `Converta o ângulo para radianos (as fórmulas de arco e setor exigem θ em radianos): <code>${n(a)}° × π/180 = ${frac ? frac + ' ≈ ' : ''}${fmt(arad)} rad</code>`,
-        `Comprimento do arco (proporcional ao ângulo): <code>L = θ · r = ${fmt(arad)} × ${n(r)} ≈ ${fmt(arcLen)}</code>`,
-        `Área do setor circular: <code>S = (r² · θ) / 2 = (${n(r)}² × ${fmt(arad)}) / 2 = ${fmt(r * r)} × ${fmt(arad)} / 2 ≈ ${fmt(sectorArea)}</code>`,
-        `Corda que une as extremidades do arco: <code>corda = 2·r·sen(θ/2) = 2 × ${n(r)} × sen(${fmt(a / 2, 2)}°) = ${n(2 * r)} × ${fmt(Math.sin(arad / 2))} ≈ ${fmt(chord)}</code>`,
-        `Área do segmento circular (setor − triângulo): <code>Sseg = (r²/2)·(θ − sen θ) = ${fmt(r * r / 2)} × (${fmt(arad)} − ${fmt(Math.sin(arad))}) ≈ ${fmt(segArea)}</code>`,
-        `Perímetro do setor (arco + 2 raios): <code>L + 2r = ${fmt(arcLen)} + ${n(2 * r)} ≈ ${fmt(peri)}</code>`,
-        `Verificação (casos extremos): com θ = 360° = 2π, <code>L = 2πr</code> (circunferência) e <code>S = πr²</code> (círculo) — consistente.`
+        'Com α e a hipotenusa h conhecidos, use SOH–CAH–TOA:',
+        `Seno: <code>CO = h · sen α = ${n(hip)} × sen(${n(ang)}°) = ${n(hip)} × ${fmt(Math.sin(rad))} = ${fmt(co)}</code>${senEx ? ` (sen α = ${senEx} exato)` : ''}`,
+        `Cosseno: <code>CA = h · cos α = ${n(hip)} × cos(${n(ang)}°) = ${n(hip)} × ${fmt(Math.cos(rad))} = ${fmt(ca)}</code>${cosEx ? ` (cos α = ${cosEx} exato)` : ''}`,
+        `Tangente: <code>tan α = CO/CA = ${fmt(co)} / ${fmt(ca)} = ${fmt(co / ca)}</code>${tanEx ? ` (tan α = ${tanEx} exato)` : ''}`,
+        `<strong>Conferência das razões:</strong> sen α = CO/h = ${fmt(co / hip)} ✓ · cos α = CA/h = ${fmt(ca / hip)} ✓ · tan α = CO/CA = ${fmt(co / ca)} ✓`,
+        'Conferência por Pitágoras: <code>CO² + CA² = h²?</code> → <code>' + fmt(co * co + ca * ca) + ' ≈ ' + fmt(hip * hip) + '</code> ✓'
       ];
-
-      const answer = `L = ${fmt(arcLen)} | setor = ${fmt(sectorArea)} | corda = ${fmt(chord)} | segmento = ${fmt(segArea)} | perímetro do setor = ${fmt(peri)}`;
-      out.innerHTML = stepsBlock(steps, answer) +
-        (a > 360 ? `<p class="note">Atenção: ${n(a)}° corresponde a mais de uma volta — os valores acima se referem ao percurso total do ângulo; o desenho mostra o setor do arco reduzido (${fmt(reduceDeg(a), 1)}°).</p>` : '');
-
-      lastSector = { r, a };
-      drawSector();
-      trackAction("Calculou medidas do setor circular");
+      const answerEx = senEx
+        ? `sen ${n(ang)}° = ${senEx} = ${fmt(Math.sin(rad))} | cos = ${cosEx} = ${fmt(Math.cos(rad))} | tan = ${tanEx} = ${fmt(co / ca)}`
+        : `sen α = ${fmt(co / hip)} | cos α = ${fmt(ca / hip)} | tan α = ${fmt(co / ca)}`;
+      out.innerHTML = `<strong>Com α = ${n(ang)}° e h = ${n(hip)}:</strong><br>` +
+        stepsBlock(steps, `CO = ${fmt(co)} | CA = ${fmt(ca)} | ${answerEx}`);
+      drawSohTriangle();
+      trackAction('Calculou SOH–CAH–TOA');
     }
 
-    // "Faz no Canva porra"
     let lastTri = null;
     let lastLaw = null;
     let lastSector = null;
@@ -1171,11 +1118,6 @@
       ctx.textAlign = 'left';
     }
 
-    function chip(text, color) {
-      return `<span class="vchip" style="color:${color};border-color:${color}">${text}</span>`;
-    }
-
-    // Vou botar no teu Kogama
     function drawCircle() {
       const canvas = document.getElementById('canvas-circle');
       if (!canvas) return;
@@ -1191,7 +1133,6 @@
       ctx.clearRect(0, 0, W, H);
       ctx.font = '12px Inter, sans-serif';
 
-      // eixos
       line(ctx, 0, cy, W, cy, P.axis, 1);
       line(ctx, cx, 0, cx, H, P.axis, 1);
       ctx.fillStyle = P.muted;
@@ -1200,13 +1141,27 @@
       ctx.fillText('y', cx + 8, 14);
       ctx.font = '11px Inter, sans-serif';
 
-      // marcações ±1 nos eixos
       tick(ctx, cx + r, cy, P.axis); ctx.fillText('1', cx + r + 5, cy + 14);
       tick(ctx, cx - r, cy, P.axis); ctx.fillText('−1', cx - r - 20, cy + 14);
       tick(ctx, cx, cy - r, P.axis); ctx.fillText('1', cx + 6, cy - r - 4);
       tick(ctx, cx, cy + r, P.axis); ctx.fillText('−1', cx + 6, cy + r + 14);
 
-      // rótulos dos quadrantes
+      const showQuad = document.getElementById('cb-quad').checked;
+      if (showQuad) {
+        const rd = reduceDeg(deg);
+        const q = quadrantOf(rd);
+        const a0 = toRad((q - 1) * 90);
+        const a1 = toRad(q * 90);
+        ctx.save();
+        ctx.fillStyle = P.dark ? 'rgba(167,139,250,0.10)' : 'rgba(124,58,237,0.07)';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, a0, a1, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       ctx.fillStyle = P.muted;
       ctx.font = '600 11px Inter, sans-serif';
       ctx.fillText('I', cx + r + 12, cy - r + 2);
@@ -1214,8 +1169,7 @@
       ctx.fillText('III', cx - r - 30, cy + r - 4);
       ctx.fillText('IV', cx + r + 12, cy + r - 4);
 
-      // Valiant Hearts - Wanderlust
-      [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330].forEach(function (a) {
+      [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345].forEach(function (a) {
         const ar = toRad(a);
         ctx.fillStyle = P.axis;
         ctx.beginPath();
@@ -1223,7 +1177,6 @@
         ctx.fill();
       });
 
-      // "All hadst to thou, was follow the damn carriage, Chales Son of John" - circa 1155 - Melinv, Son of Harris
       ctx.strokeStyle = P.fg;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1236,7 +1189,6 @@
       const showCos = document.getElementById('cb-cos').checked;
       const showTan = document.getElementById('cb-tan').checked;
 
-      // "Ey, ey, Gran Smokey, it's me, Chales, chill, chill" - Chales, Son of John, 1155
       if (Math.abs(Math.cos(rad)) > 1e-9 && Math.abs(Math.sin(rad)) > 1e-9) {
         ctx.fillStyle = P.dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.05)';
         ctx.beginPath();
@@ -1247,14 +1199,10 @@
         ctx.fill();
       }
 
-      // cosseno of doom
       if (showCos) line(ctx, cx, cy, px, cy, P.cos, 3.5);
       if (showSen) line(ctx, px, cy, px, py, P.sen, 3.5);
-
-      // raio = hipotenusa
       line(ctx, cx, cy, px, py, P.hip, 3);
 
-      // Sempre será visivel o raio do arco
       const arcR = Math.max(22, Math.round(r * 0.22));
       ctx.strokeStyle = P.ang;
       ctx.lineWidth = 3;
@@ -1269,10 +1217,9 @@
       ctx.textAlign = 'center';
       ctx.fillText('θ = ' + fmt(deg, 1) + '°', lx, ly);
       const frac = piFraction(deg);
-      if (frac !== null && frac !== '0') ctx.fillText(frac, lx, ly + 15);
+      if (frac !== null && frac !== '0' && frac !== '0π') ctx.fillText(frac, lx, ly + 15);
       ctx.textAlign = 'left';
 
-      // ponto P com coordenadas 
       ctx.fillStyle = P.fg;
       ctx.beginPath();
       ctx.arc(px, py, 5, 0, 2 * Math.PI);
@@ -1286,12 +1233,10 @@
       ctx.fillText('P(' + fmt(Math.cos(rad), 2) + ', ' + fmt(Math.sin(rad), 2) + ')', plx, py + (Math.sin(rad) >= 0 ? -12 : 18));
       ctx.textAlign = 'left';
 
-      // origens da dor de matematico
       ctx.fillStyle = P.muted;
       ctx.font = '11px Inter, sans-serif';
       ctx.fillText('O', cx - 14, cy + 16);
 
-      // visualização da tangente na reta x = 1
       if (showTan) {
         const tanV = Math.tan(rad);
         const c0 = Math.cos(rad);
@@ -1323,27 +1268,45 @@
     function updateCircleValues(deg) {
       const el = document.getElementById('circle-values');
       if (!el) return;
-      const P = pal();
       const r = toRad(deg);
       const s = Math.sin(r), c = Math.cos(r);
       const tanV = Math.abs(c) > 1e-12 ? Math.tan(r) : null;
       const rd = reduceDeg(deg);
-      const ex = Number.isInteger(deg) ? NOTAVEL[rd] : null;
+      const ex = exactOf(deg);
       const frac = piFraction(deg);
 
       const label = document.getElementById('circle-deg-label');
       if (label) label.textContent = 'θ = ' + fmt(deg, 1) + '°';
 
+      const rdInfo = deg >= 360 || deg < 0 ? ' (' + fmt(rd, 1) + '° reduziu)' : '';
       let chips = '';
-      chips += chip('θ = ' + fmt(deg, 1) + '°', P.ang);
-      chips += chip(fmt(r) + ' rad' + (frac && frac !== '0' ? ' (' + frac + ')' : ''), P.ang);
-      chips += chip('sen = ' + fmt(s) + (ex && ex.sen ? ' (' + ex.sen + ')' : ''), P.sen);
-      chips += chip('cos = ' + fmt(c) + (ex && ex.cos ? ' (' + ex.cos + ')' : ''), P.cos);
-      chips += chip(tanV === null ? 'tan = não definida' : 'tan = ' + fmt(tanV) + (ex && ex.tan ? ' (' + ex.tan + ')' : ''), P.tan);
+      chips += chip('θ = ' + fmt(deg, 1) + '°' + rdInfo, angCol);
+      chips += chip(fmt(r) + ' rad' + (frac && frac !== '0' ? ' (' + frac + ')' : ''), angCol);
+      chips += chip('quadrante ' + quadrantOf(deg), angCol);
+      chips += chip('sen = ' + fmt(s) + (ex && ex.sen ? ' (' + ex.sen + ')' : ''), senCol);
+      chips += chip('cos = ' + fmt(c) + (ex && ex.cos ? ' (' + ex.cos + ')' : ''), cosCol);
+      chips += chip(tanV === null ? 'tan = não definida' : 'tan = ' + fmt(tanV) + (ex && ex.tan ? ' (' + ex.tan + ')' : ''), tanCol);
       el.innerHTML = chips;
     }
 
-    // Bora bater no LEGO
+    function toggleCircleAnim() {
+      const btn = document.getElementById('anim-btn');
+      if (animTimer) {
+        clearInterval(animTimer);
+        animTimer = null;
+        if (btn) btn.textContent = '▶ Girar';
+      } else {
+        animTimer = setInterval(function () {
+          const s = document.getElementById('circle-slider');
+          let v = (parseFloat(s.value) || 0) + 1;
+          if (v > 360) v = 0;
+          s.value = v;
+          drawCircle();
+        }, 30);
+        if (btn) btn.textContent = '⏸ Parar';
+      }
+    }
+
     function drawWave() {
       const canvas = document.getElementById('canvas-wave');
       if (!canvas) return;
@@ -1367,7 +1330,6 @@
 
       ctx.clearRect(0, 0, W, H);
 
-      // grade vertical porque a gente tem que fazer Apple-style
       const labels = ['0', 'π/2', 'π', '3π/2', '2π', '5π/2', '3π', '7π/2', '4π'];
       for (let i = 0; i <= 8; i++) {
         const xv = (i * Math.PI) / 2;
@@ -1379,7 +1341,6 @@
         ctx.fillText(labels[i], xpx, T + plotH + 18);
       }
 
-      // grade horizontal nos inteiros
       const yInt = Math.floor(ymax);
       for (let v = -yInt; v <= yInt; v++) {
         if (v === 0) continue;
@@ -1395,7 +1356,6 @@
       ctx.fillText('0', Lm - 6, yc + 3);
       ctx.textAlign = 'left';
 
-      // guias de amplitude ±A
       if (Math.abs(amp) > 0) {
         ctx.save();
         ctx.setLineDash([5, 4]);
@@ -1409,7 +1369,8 @@
       }
 
       const f = function (xv, tp) {
-        return tp === 'sin' ? Math.sin(B * xv) * amp : Math.cos(B * xv) * amp;
+        const v = tp === 'sin' ? Math.sin(B * xv) : Math.cos(B * xv);
+        return v * amp;
       };
 
       function plotCurve(tp, color, lw, dashed) {
@@ -1434,7 +1395,6 @@
       }
       plotCurve(type, type === 'sin' ? P.sen : P.cos, 2.5, false);
 
-      // marcador do período
       const per = B !== 0 ? (2 * Math.PI) / Math.abs(B) : null;
       if (per && per <= xr) {
         const x1 = Lm, x2 = Lm + (per / xr) * plotW;
@@ -1448,7 +1408,6 @@
         ctx.fillText('período = 2π/|B| ≈ ' + fmt(per, 2) + ' rad', (x1 + x2) / 2, yM - 8);
       }
 
-      // marcador vinculado ao ângulo θ do círculo
       if (link) {
         const deg = parseFloat(document.getElementById('circle-slider').value) || 0;
         const xv = toRad(deg);
@@ -1474,43 +1433,42 @@
     function updateWaveInfo(amp, B, per) {
       const el = document.getElementById('wave-info');
       if (!el) return;
-      const P = pal();
       let chips = '';
-      chips += chip('A = ' + n(amp), P.sen);
-      chips += chip('B = ' + n(B), P.cos);
-      chips += chip('período = ' + (per ? fmt(per, 2) + ' rad' : '—'), P.hip);
+      chips += chip('A = ' + n(amp), senCol);
+      chips += chip('B = ' + n(B), cosCol);
+      chips += chip('período = ' + (per ? fmt(per, 2) + ' rad' : '—'), hipCol);
       el.innerHTML = chips;
     }
 
-    // Bora pegar o LEGO e jogar ele na piscina
-    function drawRightTriangle() {
-      const canvas = document.getElementById('canvas-tri');
-      if (!canvas) return;
+    function drawSohTriangle() {
+      const canvas = document.getElementById('canvas-soh');
+      if (!canvas || !lastTri) return;
       const W = fitW(canvas, 440);
       const H = 310;
       const ctx = setupCanvas(canvas, W, H);
       const P = pal();
       ctx.clearRect(0, 0, W, H);
-
       if (!lastTri || !(lastTri.co > 0) || !(lastTri.ca > 0)) {
-        canvasPlaceholder(ctx, W, H, P, 'Preencha dois lados e clique em Calcular para ver o triângulo.');
+        canvasPlaceholder(ctx, W, H, P, 'Ajuste os controles acima.');
         return;
       }
+      paintTriangle(ctx, W, H, P, lastTri, true);
+    }
 
-      const co = lastTri.co, ca = lastTri.ca, hip = lastTri.hip, angA = lastTri.angA;
+    function paintTriangle(ctx, W, H, P, tri, withAngles) {
+      const co = tri.co, ca = tri.ca, hip = tri.hip, angA = tri.angA;
       const padL = 112, padB = 46, padT = 36;
       const maxW = W - padL - 30, maxH = H - padB - padT;
       const s = Math.min(maxW / ca, maxH / co);
       const w = ca * s, h = co * s;
-      const Ox = padL, Oy = H - padB;   // ângulo reto (inferior esquerdo)
-      const Ax = Ox + w, Ay = Oy;       // ângulo α (inferior direito)
-      const Bx = Ox, By = Oy - h;       // ângulo β (superior esquerdo)
+      const Ox = padL, Oy = H - padB;
+      const Ax = Ox + w, Ay = Oy;
+      const Bx = Ox, By = Oy - h;
 
-      line(ctx, Ox, Oy, Ax, Ay, P.cos, 3.5);   // b — adjacente
-      line(ctx, Ox, Oy, Bx, By, P.sen, 3.5);   // a — oposto
-      line(ctx, Ax, Ay, Bx, By, P.hip, 3.5);   // c — hipotenusa
+      line(ctx, Ox, Oy, Ax, Ay, P.cos, 3.5);
+      line(ctx, Ox, Oy, Bx, By, P.sen, 3.5);
+      line(ctx, Ax, Ay, Bx, By, P.hip, 3.5);
 
-      // marcador do rego reto
       ctx.strokeStyle = P.fg;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(Ox, Oy - 15, 15, 15);
@@ -1518,38 +1476,36 @@
       ctx.font = '10px Inter, sans-serif';
       ctx.fillText('90°', Ox + 2, Oy - 20);
 
-      // arco do ângulo alpha em A (ou sigma da bahia)
-      let a2 = Math.atan2(By - Ay, Bx - Ax);
-      if (a2 < 0) a2 += 2 * Math.PI;
-      ctx.strokeStyle = P.ang;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(Ax, Ay, 27, Math.PI, a2, false);
-      ctx.stroke();
-      const mA = (Math.PI + a2) / 2;
-      ctx.fillStyle = P.ang;
-      ctx.font = '700 12px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('α = ' + fmt(angA, 2) + '°', Ax + Math.cos(mA) * 48, Ay + Math.sin(mA) * 48 + 4);
+      if (withAngles) {
+        let a2 = Math.atan2(By - Ay, Bx - Ax);
+        if (a2 < 0) a2 += 2 * Math.PI;
+        ctx.strokeStyle = P.ang;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(Ax, Ay, 27, Math.PI, a2, false);
+        ctx.stroke();
+        const mA = (Math.PI + a2) / 2;
+        ctx.fillStyle = P.ang;
+        ctx.font = '700 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('α = ' + fmt(angA, 2) + '°', Ax + Math.cos(mA) * 48, Ay + Math.sin(mA) * 48 + 4);
 
-      // arco do ângulo β em B
-      const b1 = Math.atan2(Ay - By, Ax - Bx);
-      const b2 = Math.atan2(Oy - By, Ox - Bx);
-      ctx.beginPath();
-      ctx.arc(Bx, By, 24, b1, b2, false);
-      ctx.stroke();
-      const mB = (b1 + b2) / 2;
-      ctx.fillText('β = ' + fmt(90 - angA, 2) + '°', Bx + Math.cos(mB) * 44, By + Math.sin(mB) * 44 + 4);
+        const b1 = Math.atan2(Ay - By, Ax - Bx);
+        const b2 = Math.atan2(Oy - By, Ox - Bx);
+        ctx.beginPath();
+        ctx.arc(Bx, By, 24, b1, b2, false);
+        ctx.stroke();
+        const mB = (b1 + b2) / 2;
+        ctx.fillText('β = ' + fmt(90 - angA, 2) + '°', Bx + Math.cos(mB) * 44, By + Math.sin(mB) * 44 + 4);
+      }
 
-      // rótulos dos lados
       ctx.textAlign = 'center';
       ctx.fillStyle = P.cos;
-      ctx.font = '700 12px Inter, sans-serif';
-      ctx.fillText('b (adjacente) = ' + fmt(ca), Math.max(90, Math.min(W - 100, Ox + w / 2)), Oy + 26);
+      ctx.fillText('b (CA) = ' + fmt(ca), Math.max(90, Math.min(W - 100, Ox + w / 2)), Oy + 26);
 
       ctx.fillStyle = P.sen;
       ctx.textAlign = 'right';
-      ctx.fillText('a (oposto)', Ox - 10, Oy - h / 2 - 6);
+      ctx.fillText('a (CO)', Ox - 10, Oy - h / 2 - 6);
       ctx.fillText(fmt(co), Ox - 10, Oy - h / 2 + 11);
 
       const hypL = Math.hypot(w, h);
@@ -1558,12 +1514,41 @@
       const nly = my - (w / hypL) * 22;
       ctx.fillStyle = P.hip;
       ctx.textAlign = 'center';
-      ctx.fillText('c (hipotenusa)', nlx, nly - 6);
+      ctx.fillText('c (h) = ' + fmt(hip), nlx, nly - 6);
       ctx.fillText(fmt(hip), nlx, nly + 11);
       ctx.textAlign = 'left';
     }
 
-    // ---- Triângulo qualquer (Lei dos Senos/Cossenos) ----
+    function drawRightTriangle() {
+      const canvas = document.getElementById('canvas-tri');
+      if (!canvas) return;
+      const W = fitW(canvas, 440);
+      const H = 310;
+      const ctx = setupCanvas(canvas, W, H);
+      const P = pal();
+      ctx.clearRect(0, 0, W, H);
+      if (!lastTri || !(lastTri.co > 0) || !(lastTri.ca > 0)) {
+        canvasPlaceholder(ctx, W, H, P, 'Preencha dois lados e clique em Calcular para ver o triângulo.');
+        return;
+      }
+      paintTriangle(ctx, W, H, P, lastTri, true);
+    }
+
+    function drawPitTriangle() {
+      const canvas = document.getElementById('canvas-pit');
+      if (!canvas) return;
+      const W = fitW(canvas, 440);
+      const H = 310;
+      const ctx = setupCanvas(canvas, W, H);
+      const P = pal();
+      ctx.clearRect(0, 0, W, H);
+      if (!lastTri || !(lastTri.co > 0) || !(lastTri.ca > 0)) {
+        canvasPlaceholder(ctx, W, H, P, 'Preencha dois valores e clique em Calcular para ver o triângulo.');
+        return;
+      }
+      paintTriangle(ctx, W, H, P, lastTri, true);
+    }
+
     function angleArc(ctx, vx, vy, p1x, p1y, p2x, p2y, radius, color, label) {
       const a1 = Math.atan2(p1y - vy, p1x - vx);
       const a2 = Math.atan2(p2y - vy, p2x - vx);
@@ -1627,9 +1612,9 @@
       const Bx = Bx0 * sc + tx, By = By0 * sc + ty;
       const Ax = Ax0 * sc + tx, Ay = Ay0 * sc + ty;
 
-      line(ctx, Cx, Cy, Bx, By, P.cos, 3.5);   // a
-      line(ctx, Cx, Cy, Ax, Ay, P.sen, 3.5);   // b
-      line(ctx, Ax, Ay, Bx, By, P.hip, 3.5);   // c
+      line(ctx, Cx, Cy, Bx, By, P.cos, 3.5);
+      line(ctx, Cx, Cy, Ax, Ay, P.sen, 3.5);
+      line(ctx, Ax, Ay, Bx, By, P.hip, 3.5);
 
       angleArc(ctx, Cx, Cy, Bx, By, Ax, Ay, 26, P.ang, 'C = ' + n(Cdeg) + '°');
       angleArc(ctx, Ax, Ay, Bx, By, Cx, Cy, 30, P.ang, 'A = ' + fmt(lastLaw.A, 1) + '°');
@@ -1639,7 +1624,6 @@
       sideLabel(ctx, Cx, Cy, Ax, Ay, Bx, By, 'b = ' + fmt(b), P.sen, W);
       sideLabel(ctx, Ax, Ay, Bx, By, Cx, Cy, 'c = ' + fmt(lastLaw.c), P.hip, W);
 
-      // nomes dos vértices
       const gx = (Ax + Bx + Cx) / 3, gy = (Ay + By + Cy) / 3;
       [['A', Ax, Ay], ['B', Bx, By], ['C', Cx, Cy]].forEach(function (v) {
         const dx = v[1] - gx, dy = v[2] - gy;
@@ -1652,7 +1636,6 @@
       ctx.textAlign = 'left';
     }
 
-    // ---- Setor circular ----
     function drawSector() {
       const canvas = document.getElementById('canvas-sector');
       if (!canvas) return;
@@ -1668,21 +1651,19 @@
       }
 
       const rVal = lastSector.r, aVal = lastSector.a;
-      const ar = toRad(reduceDeg(aVal) === 0 && aVal > 0 ? 360 : reduceDeg(aVal));
+      const reduced = reduceDeg(aVal);
+      const ar = toRad(reduced === 0 && aVal > 0 ? 360 : reduced);
       const cx = Math.round(W * 0.46), cy = Math.round(H * 0.55);
       const R = Math.min(Math.round(W * 0.30), Math.round(H * 0.36));
 
-      // eixo horizontal de referência
       line(ctx, cx - R - 18, cy, cx + R + 30, cy, P.grid, 1);
 
-      // círculo completo esmaecido
       ctx.strokeStyle = P.axis;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, 2 * Math.PI);
       ctx.stroke();
 
-      // setor preenchido
       ctx.fillStyle = P.dark ? 'rgba(167,139,250,0.28)' : 'rgba(124,58,237,0.15)';
       ctx.beginPath();
       ctx.moveTo(cx, cy);
@@ -1690,25 +1671,21 @@
       ctx.closePath();
       ctx.fill();
 
-      // raios
       const px = cx + R * Math.cos(ar), py = cy - R * Math.sin(ar);
       line(ctx, cx, cy, cx + R, cy, P.hip, 3);
       line(ctx, cx, cy, px, py, P.hip, 3);
 
-      // arco destacado
       ctx.strokeStyle = P.ang;
       ctx.lineWidth = 4;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, -ar, true);
       ctx.stroke();
 
-      // corda tracejada
       ctx.save();
       ctx.setLineDash([5, 4]);
       line(ctx, cx + R, cy, px, py, P.sen, 2);
       ctx.restore();
 
-      // arco do ângulo
       ctx.strokeStyle = P.ang;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1718,37 +1695,771 @@
       ctx.font = '700 12px Inter, sans-serif';
       ctx.textAlign = 'center';
       const midA = ar / 2;
-      ctx.fillText('θ = ' + fmt(aVal, 1) + '°', cx + Math.cos(midA) * 46, cy - Math.sin(midA) * 46 + 4);
+      ctx.fillText('θ = ' + fmt(reduced, 1) + '°', cx + Math.cos(midA) * 46, cy - Math.sin(midA) * 46 + 4);
 
-      // rótulo do raio
       ctx.fillStyle = P.hip;
       ctx.fillText('r', (cx + cx + R) / 2, cy + 18);
 
-      // rótulo do arco L (fora do círculo)
       ctx.fillStyle = P.ang;
-      ctx.fillText('L = ' + fmt(toRad(aVal) * rVal), Math.max(40, Math.min(W - 40, cx + (R + 20) * Math.cos(midA))), Math.max(14, cy - (R + 20) * Math.sin(midA)));
+      ctx.fillText('L = ' + fmt(toRad(reduced) * rVal), Math.max(40, Math.min(W - 40, cx + (R + 20) * Math.cos(midA))), Math.max(14, cy - (R + 20) * Math.sin(midA)));
 
-      // rótulo da corda
       const mcx = (cx + R + px) / 2, mcy = (cy + py) / 2;
       let dxc = mcx - cx, dyc = mcy - cy;
       const dl = Math.hypot(dxc, dyc) || 1;
       ctx.fillStyle = P.sen;
-      ctx.fillText('corda = ' + fmt(2 * rVal * Math.sin(toRad(aVal) / 2)), Math.max(52, Math.min(W - 52, mcx + (dxc / dl) * 16)), mcy + (dyc / dl) * 16 + 4);
+      ctx.fillText('corda = ' + fmt(2 * rVal * Math.sin(toRad(reduced) / 2)), Math.max(52, Math.min(W - 52, mcx + (dxc / dl) * 16)), mcy + (dyc / dl) * 16 + 4);
       ctx.textAlign = 'left';
     }
 
-    // Inicia a dor de todo pesadelo de matematico
+    function drawMiniArc() {
+      const canvas = document.getElementById('canvas-miniarc');
+      if (!canvas) return;
+      const W = 320, H = 260;
+      const ctx = setupCanvas(canvas, W, H);
+      const P = pal();
+      ctx.clearRect(0, 0, W, H);
+
+      const deg = parseFloat(document.getElementById('conv-deg').value);
+      if (isNaN(deg)) {
+        canvasPlaceholder(ctx, W, H, P, '');
+        ctx.fillStyle = P.muted;
+        ctx.fillText('Digite um ângulo na seção 7.', W / 2, H / 2 + 14);
+        return;
+      }
+      const r = reduceDeg(deg);
+      const rad = toRad(r);
+      const cx = W / 2, cy = H / 2;
+      const R = Math.min(W, H) * 0.36;
+
+      const q = quadrantOf(r);
+      const a0 = toRad((q - 1) * 90), a1 = toRad(q * 90);
+      ctx.fillStyle = P.dark ? 'rgba(167,139,250,0.12)' : 'rgba(124,58,237,0.08)';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a0, a1, false);
+      ctx.closePath();
+      ctx.fill();
+
+      line(ctx, 30, cy, W - 30, cy, P.axis, 1);
+      line(ctx, cx, 14, cx, H - 14, P.axis, 1);
+
+      ctx.strokeStyle = P.fg;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      ctx.strokeStyle = P.ang;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, -rad, true);
+      ctx.stroke();
+
+      const px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+      line(ctx, cx, cy, px, py, P.hip, 3);
+      ctx.fillStyle = P.fg;
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, 2 * Math.PI);
+      ctx.fill();
+
+      ctx.fillStyle = P.muted;
+      ctx.font = '11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('reduzido: ' + fmt(r, 1) + '° (' + (piFraction(r) || '') + ')', cx, H - 8);
+      ctx.textAlign = 'left';
+    }
+
+    function calcDegRadArc() {
+      const deg = parseFloat(document.getElementById('conv-deg').value);
+      if (isNaN(deg)) {
+        document.getElementById('res-conv').innerHTML = 'Digite um ângulo em graus.';
+        drawMiniArc();
+        return;
+      }
+
+      const voltas = Math.floor(deg / 360);
+      const resto = reduceDeg(deg);
+      const quad = quadrantOf(resto);
+      const sg = SIGNS[quad];
+      const ref = refAngle(deg);
+      const fr = piFraction(deg);
+      const frr = piFraction(resto);
+      const ex = exactOf(deg);
+      const axial = [0, 90, 180, 270].indexOf(Math.round(resto)) !== -1;
+
+      const cong = [];
+      [-360, -720, 0, 360, 720].forEach(function (off) {
+        const v = resto + off;
+        if (v !== deg && cong.indexOf(v) === -1) cong.push(v);
+      });
+      if (cong.indexOf(resto) === -1) cong.unshift(resto);
+      cong.sort(function (a, b) { return a - b; });
+
+      const steps = [
+        `Divida o ângulo por 360° para contar as voltas: <code>${n(deg)}° ÷ 360° = ${fmt(deg / 360, 4)}</code>`,
+        `Decomposição: <code>${n(deg)}° = (${voltas}) × 360° + ${n(resto)}°</code> — são <strong>${Math.abs(voltas)} volta(s)</strong> ${voltas < 0 ? 'no sentido <strong>horário</strong> (negativo)' : 'no sentido <strong>anti-horário</strong> (positivo)'}.`,
+        `Determinação <strong>positiva mínima</strong> (também chamada de arco de 1ª volta): <code>${fmt(resto, 2)}°</code> — é o ângulo que realmente importa para a posição final.`,
+        voltas < 0
+          ? `Determinação <strong>negativa mínima</strong>: <code>${fmt(resto, 2)}° − 360° = ${fmt(resto - 360, 2)}°</code>.`
+          : `Ângulos <strong>côngruos</strong> (mesma posição no círculo): ${cong.map(a => fmt(a, 1) + '°').join(', ')}...`,
+        `Posição do ponto final: o arco de ${fmt(resto, 2)}° está <strong>${axial ? 'sobre um eixo: ' + axisInfo(resto) : 'no ' + quad + 'º quadrante'}</strong>${axial ? '' : ' (' + QUAD_NAMES[quad] + ')'}.`,
+        axial ? 'Como o arco está sobre um eixo, um dos valores vale zero (sen ou cos).' : `Sinais no ${quad}º quadrante: <code>sen ${sg.sen}</code>, <code>cos ${sg.cos}</code>, <code>tan ${sg.tan}</code>.`,
+        axial ? '' : `Ângulo de referência (distância ao eixo x mais próximo): <code>${refAngleText(resto)}</code>.`,
+        `Em radianos: <code>${n(deg)}° → ${fr !== null && fr !== '0' ? fr + ' ≈ ' : ''}${fmt(toRad(deg))} rad</code>; a determinação positiva mínima vale <code>${fmt(toRad(resto))} rad${frr !== null && frr !== '0' ? ' (' + frr + ')' : ''}</code>.`
+      ].filter(s => s);
+
+      const exTxt = ex && ex.sen
+        ? ` | <code>sen = ${ex.sen}</code>, <code>cos = ${ex.cos}</code>, <code>tan = ${ex.tan === null ? 'não definida' : ex.tan}</code>`
+        : '';
+
+      const answer = `${voltas} volta(s) + ${fmt(resto, 2)}° (determinação positiva mínima = ${fmt(resto, 2)}°) | ${quad}º quadrante${exTxt} | rad ${fmt(toRad(deg))}`;
+      document.getElementById('res-conv').innerHTML =
+        `<span class="badge badge-ok">DETERMINAÇÃO POSITIVA MÍNIMA</span> <strong>${fmt(resto, 2)}°</strong> ${frr ? '(' + frr + ')' : ''} — ${axisInfo(resto) === 'no ' + quad + 'º quadrante' ? 'posição ' + QUAD_NAMES[quad] : 'posição ' + axisInfo(resto)}<br><br>` +
+        stepsBlock(steps, answer);
+
+      drawMiniArc();
+      const cap = document.getElementById('miniarc-caption');
+      if (cap) cap.innerHTML = `Acima: <strong>${fmt(resto, 1)}°</strong> desenhado no círculo (determinação positiva mínima de ${fmt(deg, 1)}°), quadrante destacado.`;
+      trackAction('Analisou o arco de ' + deg + '° (determinação positiva mínima)');
+    }
+
+    function refAngleText(resto) {
+      const r = reduceDeg(resto);
+      if (r <= 90) return `${fmt(r, 1)}°`;
+      if (r <= 180) return `180° − ${fmt(r, 1)}° = ${fmt(180 - r, 1)}°`;
+      if (r <= 270) return `${fmt(r, 1)}° − 180° = ${fmt(r - 180, 1)}°`;
+      return `360° − ${fmt(r, 1)}° = ${fmt(360 - r, 1)}°`;
+    }
+
+    function calcAllTrig() {
+      const deg = parseFloat(document.getElementById('all-angle').value);
+      const out = document.getElementById('res-all');
+      if (isNaN(deg)) { out.innerHTML = 'Digite um ângulo em graus.'; return; }
+
+      const r = toRad(deg);
+      const s = Math.sin(r), c = Math.cos(r);
+      const t = Math.abs(c) > 1e-12 ? s / c : null;
+      const sec = Math.abs(c) > 1e-12 ? 1 / c : null;
+      const csc = Math.abs(s) > 1e-12 ? 1 / s : null;
+      const cot = Math.abs(s) > 1e-12 ? c / s : null;
+
+      const rd = reduceDeg(deg);
+      const quad = quadrantOf(deg);
+      const ref = refAngle(deg);
+      const sg = SIGNS[quad];
+      const frac = piFraction(deg);
+      const ex = exactOf(deg);
+      const rec = ex ? recipOf(ex) : null;
+      const fv = v => v === null ? 'não definida' : fmt(v);
+
+      let refTxt;
+      if (quad === 1) refTxt = `Ângulo de referência: o próprio ângulo, <code>${fmt(rd, 2)}°</code> (1º quadrante).`;
+      else if (quad === 2) refTxt = `Ângulo de referência: <code>180° − ${fmt(rd, 2)}° = ${fmt(ref, 2)}°</code>`;
+      else if (quad === 3) refTxt = `Ângulo de referência: <code>${fmt(rd, 2)}° − 180° = ${fmt(ref, 2)}°</code>`;
+      else refTxt = `Ângulo de referência: <code>360° − ${fmt(rd, 2)}° = ${fmt(ref, 2)}°</code>`;
+
+      const steps = [
+        `Converta para radianos: <code>${n(deg)}° × π/180${frac && frac !== '0' ? ' = ' + frac + ' ≈' : ' ='} ${fmt(r)} rad</code>`,
+        `Localize o ângulo: reduzido ao 1º giro fica em <code>${fmt(rd, 2)}°</code>, <strong>${(axisInfo(rd)).indexOf('eixo') !== -1 ? (axisInfo(rd) === 'sobre o eixo x positivo (origem dos arcos)' ? 'na origem' : axisInfo(rd)) : QUAD_NAMES[quad]}</strong>${(axisInfo(rd)).indexOf('eixo') === -1 ? ', onde sen é ' + sg.sen + ', cos é ' + sg.cos + ' e tan é ' + sg.tan : '.'}`,
+        refTxt,
+        `Seno: <code>sen(${n(deg)}°) = ${fv(s)}</code>${ex && ex.sen ? ` — forma exata: <code>${ex.sen}</code>` : ''}`,
+        `Cosseno: <code>cos(${n(deg)}°) = ${fv(c)}</code>${ex && ex.cos ? ` — forma exata: <code>${ex.cos}</code>` : ''}`,
+        t === null
+          ? 'Tangente: <strong>não definida</strong> — cos = 0 e a divisão sen/cos não existe.'
+          : `Tangente: <code>tan = sen / cos = ${fmt(s)} / ${fmt(c)} = ${fmt(t)}</code>${ex && ex.tan ? ` — forma exata: <code>${ex.tan}</code>` : ''}`,
+        `Recíprocas: <code>sec = 1/cos = ${fv(sec)}</code>${rec && rec.sec ? ' (' + rec.sec + ')' : ''} | <code>csc = 1/sen = ${fv(csc)}</code>${rec && rec.csc ? ' (' + rec.csc + ')' : ''} | <code>cot = cos/sen = ${fv(cot)}</code>${rec && rec.cot ? ' (' + rec.cot + ')' : ''}`,
+        `Verificação: <code>sen² + cos² = ${fmt(s * s)} + ${fmt(c * c)} = ${fmt(s * s + c * c)} ≈ 1</code> — confere.`
+      ];
+
+      const rows = [
+        ['sen(θ)', s, ex ? ex.sen : null],
+        ['cos(θ)', c, ex ? ex.cos : null],
+        ['tan(θ)', t, ex ? ex.tan : null],
+        ['sec(θ)', sec, rec ? rec.sec : null],
+        ['csc(θ)', csc, rec ? rec.csc : null],
+        ['cot(θ)', cot, rec ? rec.cot : null]
+      ];
+      let tbl = '<table class="mini-table"><tr><th>função</th><th>valor</th><th>forma exata</th></tr>';
+      rows.forEach(function (row) {
+        const exv = row[2] === null || row[2] === undefined ? (row[1] === null ? 'não definida' : '—') : row[2];
+        tbl += `<tr><td>${row[0]}</td><td><strong>${fv(row[1])}</strong></td><td>${exv}</td></tr>`;
+      });
+      tbl += '</table>';
+
+      out.innerHTML = tbl + stepsBlock(steps, null) +
+        `<p class="explain">Regra dos sinais: 1º Q — todos positivos; 2º Q — só o seno; 3º Q — só a tangente; 4º Q — só o cosseno. O ângulo de referência permite usar a tabela de notáveis em qualquer quadrante.</p>`;
+      trackAction('Calculou as 6 funções trigonométricas de ' + deg + '°');
+    }
+
+    function calcLaws() {
+      const a = parseFloat(document.getElementById('law-a').value);
+      const b = parseFloat(document.getElementById('law-b').value);
+      const Cdeg = parseFloat(document.getElementById('law-C').value);
+      const out = document.getElementById('res-laws');
+
+      if (isNaN(a) || isNaN(b) || isNaN(Cdeg)) { out.innerHTML = 'Preencha os dois lados e o ângulo entre eles.'; return; }
+      if (a <= 0 || b <= 0) { out.innerHTML = 'Os lados devem ser maiores que zero.'; return; }
+      if (Cdeg <= 0 || Cdeg >= 180) { out.innerHTML = 'O ângulo C deve estar entre 0° e 180° (exclusivo).'; return; }
+
+      const C = toRad(Cdeg);
+      const c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(C));
+      const cosA = (b * b + c * c - a * a) / (2 * b * c);
+      const A = toDeg(Math.acos(Math.min(1, Math.max(-1, cosA))));
+      const B = 180 - A - Cdeg;
+      const area = 0.5 * a * b * Math.sin(C);
+      const cosC = Math.cos(C);
+      const senC = Math.sin(C);
+      const reta = Math.abs(cosC) < 1e-12;
+
+      const steps = [
+        `Dados: <code>a = ${n(a)}</code>, <code>b = ${n(b)}</code>, <code>C = ${n(Cdeg)}°</code> (ângulo entre os lados a e b).`,
+        `Lei dos Cossenos: <code>c² = a² + b² − 2·a·b·cos(C)</code>${reta ? ' — como C = 90°, cos(C) = 0 e a lei se reduz ao Teorema de Pitágoras.' : ''}`,
+        `Substituição: <code>c² = ${n(a)}² + ${n(b)}² − 2 · ${n(a)} · ${n(b)} · cos(${n(Cdeg)}°)</code>`,
+        `<code>cos(${n(Cdeg)}°) ≈ ${fmt(cosC)}</code> → <code>c² = ${n(a * a)} + ${n(b * b)} − ${fmt(2 * a * b * cosC)} = ${fmt(c * c)}</code>`,
+        `<code>c = √${fmt(c * c)} ≈ ${fmt(c)}</code>`,
+        `Ângulo A, pela Lei dos Cossenos: <code>cos(A) = (b² + c² − a²) / (2·b·c) = (${n(b * b)} + ${fmt(c * c)} − ${n(a * a)}) / (2 × ${n(b)} × ${fmt(c)})</code>`,
+        `<code>cos(A) ≈ ${fmt(cosA)}</code> → <code>A = arccos(${fmt(cosA)}) ≈ ${fmt(A)}°</code>`,
+        `Soma interna: <code>B = 180° − A − C ≈ ${fmt(B)}°</code>`,
+        `Área: <code>A_tri = (a · b · sen C) / 2 = (${n(a)} × ${n(b)} × ${fmt(senC)}) / 2 ≈ ${fmt(area)}</code>`,
+        `Verificação (Lei dos Senos): <code>a/sen A = ${n(a)}/${fmt(Math.sin(toRad(A)))} = ${fmt(a / Math.sin(toRad(A)))}</code> e <code>c/sen C = ${fmt(c)}/${fmt(senC)} = ${fmt(c / senC)}</code> — razões iguais; e <code>A + B + C = ${fmt(A)}° + ${fmt(B)}° + ${n(Cdeg)}° = 180°</code> — confere.`
+      ];
+
+      const answer = `c = ${fmt(c)} | A ≈ ${fmt(A)}° | B ≈ ${fmt(B)}° | área = ${fmt(area)}`;
+      out.innerHTML = stepsBlock(steps, answer) +
+        `<p class="explain">A Lei dos Cossenos generaliza Pitágoras: quando C é reto, o termo <code>−2·a·b·cos(C)</code> some. O ângulo oposto ao maior lado pode ser obtuso — por isso usamos arccos (0° a 180°).</p>`;
+
+      lastLaw = { a: a, b: b, Cdeg: Cdeg, c: c, A: A, B: B };
+      drawLawTriangle();
+      trackAction('Calculou a Lei dos Cossenos');
+    }
+
+    function calcAddArcs() {
+      const Adeg = parseFloat(document.getElementById('add-A').value) || 0;
+      const Bdeg = parseFloat(document.getElementById('add-B').value) || 0;
+      const out = document.getElementById('res-add');
+
+      const Ar = toRad(Adeg), Br = toRad(Bdeg);
+      const sA = Math.sin(Ar), cA = Math.cos(Ar), sB = Math.sin(Br), cB = Math.cos(Br);
+      const tA = Math.abs(cA) > 1e-12 ? sA / cA : null;
+      const tB = Math.abs(cB) > 1e-12 ? sB / cB : null;
+
+      const sinSum = sA * cB + cA * sB;
+      const sinSub = sA * cB - cA * sB;
+      const cosSum = cA * cB - sA * sB;
+      const cosSub = cA * cB + sA * sB;
+      const den = tA !== null && tB !== null ? 1 - tA * tB : null;
+      const tanSum = tA !== null && tB !== null && Math.abs(den) > 1e-12 ? (tA + tB) / den : null;
+
+      const steps = [
+        `Valores de partida: <code>sen A = ${fmt(sA)}</code>, <code>cos A = ${fmt(cA)}</code>, <code>sen B = ${fmt(sB)}</code>, <code>cos B = ${fmt(cB)}</code>.`,
+        `Seno da soma: <code>sen(A+B) = sen A·cos B + cos A·sen B = ${fmt(sA)} × ${fmt(cB)} + ${fmt(cA)} × ${fmt(sB)} = ${fmt(sA * cB)} + ${fmt(cA * sB)} = ${fmt(sinSum)}</code>`,
+        `Seno da diferença: <code>sen(A−B) = sen A·cos B − cos A·sen B = ${fmt(sA * cB)} − ${fmt(cA * sB)} = ${fmt(sinSub)}</code>`,
+        `Cosseno da soma: <code>cos(A+B) = cos A·cos B − sen A·sen B = ${fmt(cA * cB)} − ${fmt(sA * sB)} = ${fmt(cosSum)}</code>`,
+        `Cosseno da diferença: <code>cos(A−B) = cos A·cos B + sen A·sen B = ${fmt(cA * cB)} + ${fmt(sA * sB)} = ${fmt(cosSub)}</code>`,
+        tanSum === null
+          ? 'Tangente da soma: <strong>não definida</strong> (algum cos = 0 ou <code>1 − tan A·tan B = 0</code>).'
+          : `Tangente da soma: <code>tan(A+B) = (tan A + tan B) / (1 − tan A·tan B) = (${fmt(tA)} + ${fmt(tB)}) / (1 − ${fmt(tA * tB)}) = ${fmt(tanSum)}</code>`,
+        `Verificação: <code>A + B = ${n(Adeg + Bdeg)}°</code> → <code>sen(${n(Adeg + Bdeg)}°) = ${fmt(Math.sin(toRad(Adeg + Bdeg)))}</code> e <code>cos(${n(Adeg + Bdeg)}°) = ${fmt(Math.cos(toRad(Adeg + Bdeg)))}</code> — confere.`
+      ];
+
+      let tbl = '<table class="mini-table"><tr><th>expressão</th><th>valor</th></tr>';
+      tbl += `<tr><td>sen(A + B)</td><td><strong>${fmt(sinSum)}</strong></td></tr>`;
+      tbl += `<tr><td>sen(A − B)</td><td><strong>${fmt(sinSub)}</strong></td></tr>`;
+      tbl += `<tr><td>cos(A + B)</td><td><strong>${fmt(cosSum)}</strong></td></tr>`;
+      tbl += `<tr><td>cos(A − B)</td><td><strong>${fmt(cosSub)}</strong></td></tr>`;
+      tbl += `<tr><td>tan(A + B)</td><td><strong>${tanSum === null ? 'não definida' : fmt(tanSum)}</strong></td></tr>`;
+      tbl += '</table>';
+
+      out.innerHTML = tbl + stepsBlock(steps, null);
+      trackAction('Calculou adição e subtração de arcos');
+    }
+
+    function halfAngles(deg) {
+      const r = toRad(deg);
+      const s = Math.sin(r), c = Math.cos(r);
+      const halfDeg = deg / 2;
+      const hs = reduceDeg(halfDeg);
+      const senSign = hs < 180 ? 1 : -1;
+      const cosSign = (hs < 90 || hs >= 270) ? 1 : -1;
+      const senHalf = senSign * Math.sqrt((1 - c) / 2);
+      const cosHalf = cosSign * Math.sqrt((1 + c) / 2);
+      const tanHalf = Math.abs(1 + c) < 1e-12 ? null : s / (1 + c);
+      return { halfDeg: halfDeg, hs: hs, senSign: senSign, cosSign: cosSign, senHalf: senHalf, cosHalf: cosHalf, tanHalf: tanHalf };
+    }
+
+    function calcDoubleHalf() {
+      const deg = parseFloat(document.getElementById('double-angle').value);
+      const out = document.getElementById('res-double');
+      if (isNaN(deg)) { out.innerHTML = 'Digite um ângulo em graus.'; return; }
+
+      const r = toRad(deg);
+      const s = Math.sin(r), c = Math.cos(r);
+      const t = Math.abs(c) > 1e-12 ? s / c : null;
+      const ha = halfAngles(deg);
+
+      const sen2 = 2 * s * c;
+      const cos2 = c * c - s * s;
+      const cos2b = 2 * c * c - 1;
+      const cos2c = 1 - 2 * s * s;
+      const tan2 = t !== null && Math.abs(1 - t * t) > 1e-12 ? (2 * t) / (1 - t * t) : null;
+
+      const frac = piFraction(deg);
+      const quadHalf = quadrantOf(ha.halfDeg);
+
+      const steps = [
+        `Converta e avalie: <code>${n(deg)}°${frac && frac !== '0' ? ' = ' + frac + ' ≈' : ' ='} ${fmt(r)} rad</code> → <code>sen θ = ${fmt(s)}</code>, <code>cos θ = ${fmt(c)}</code>, <code>tan θ = ${t === null ? 'não definida' : fmt(t)}</code>.`,
+        `Arco duplo — seno: <code>sen(2θ) = 2·sen θ·cos θ = 2 × ${fmt(s)} × ${fmt(c)} = ${fmt(sen2)}</code>. Conferindo: <code>2θ = ${n(2 * deg)}°</code> → <code>sen(${n(2 * deg)}°) = ${fmt(Math.sin(toRad(2 * deg)))}</code> — confere.`,
+        `Arco duplo — cosseno: <code>cos(2θ) = cos²θ − sen²θ = ${fmt(c * c)} − ${fmt(s * s)} = ${fmt(cos2)}</code>. Outras formas: <code>2·cos²θ − 1 = ${fmt(cos2b)}</code> e <code>1 − 2·sen²θ = ${fmt(cos2c)}</code>.`,
+        tan2 === null
+          ? 'Arco duplo — tangente: <strong>não definida</strong> (cos θ = 0 ou <code>1 − tan²θ = 0</code>).'
+          : `Arco duplo — tangente: <code>tan(2θ) = 2·tan θ / (1 − tan²θ) = ${fmt(2 * t)} / (1 − ${fmt(t * t)}) = ${fmt(tan2)}</code>.`,
+        `Arco metade — sinal: <code>θ/2 = ${n(deg / 2)}°</code>; reduzido, <code>${fmt(ha.hs, 2)}°</code> está no <strong>${quadHalf}º quadrante</strong> → sen(θ/2) é ${ha.senSign > 0 ? 'positivo' : 'negativo'} e cos(θ/2) é ${ha.cosSign > 0 ? 'positivo' : 'negativo'}.`,
+        `Seno da metade: <code>sen(θ/2) = √((1 − cos θ)/2) = √((1 − ${fmt(c)}) / 2) = ${fmt(Math.sqrt((1 - c) / 2))}</code> → com o sinal do quadrante: <code>${fmt(ha.senHalf)}</code>.`,
+        `Cosseno da metade: <code>cos(θ/2) = ±√((1 + cos θ)/2) = ${fmt(Math.sqrt((1 + c) / 2))}</code> → com o sinal do quadrante: <code>${fmt(ha.cosHalf)}</code>.`,
+        ha.tanHalf === null
+          ? 'Tangente da metade: <strong>não definida</strong> — cos θ = −1 faz θ/2 = 90° + 180°k.'
+          : `Tangente da metade (sem ambigüidade de sinal): <code>tan(θ/2) = sen θ / (1 + cos θ) = ${fmt(s)} / (1 + ${fmt(c)}) = ${fmt(ha.tanHalf)}</code>.`,
+        `Verificação: <code>sen(${n(deg / 2)}°) = ${fmt(Math.sin(toRad(deg / 2)))}</code> e <code>cos(${n(deg / 2)}°) = ${fmt(Math.cos(toRad(deg / 2)))}</code> — confere.`
+      ];
+
+      const fv = v => v === null ? 'não definida' : fmt(v);
+      const answer = `sen(2θ) = ${fv(sen2)} | cos(2θ) = ${fv(cos2)} | tan(2θ) = ${fv(tan2)} | sen(θ/2) = ${fv(ha.senHalf)} | cos(θ/2) = ${fv(ha.cosHalf)} | tan(θ/2) = ${fv(ha.tanHalf)}`;
+      out.innerHTML = stepsBlock(steps, answer) +
+        `<p class="explain">Fórmulas de arco metade têm ± porque a raiz dá o módulo; o sinal certo depende do quadrante de θ/2. Já <code>tan(θ/2) = sen θ/(1 + cos θ)</code> já vem com o sinal correto.</p>`;
+      trackAction('Calculou arco duplo e metade');
+    }
+
+    function calcProdTransf() {
+      const pDeg = parseFloat(document.getElementById('prod-p').value) || 0;
+      const qDeg = parseFloat(document.getElementById('prod-q').value) || 0;
+      const out = document.getElementById('res-prod');
+
+      const p = toRad(pDeg), q = toRad(qDeg);
+      const m = (pDeg + qDeg) / 2;
+      const d = (pDeg - qDeg) / 2;
+      const mR = toRad(m), dR = toRad(d);
+
+      const fSS = 2 * Math.sin(mR) * Math.cos(dR);
+      const rSS = Math.sin(p) + Math.sin(q);
+      const fSD = 2 * Math.cos(mR) * Math.sin(dR);
+      const rSD = Math.sin(p) - Math.sin(q);
+      const fCS = 2 * Math.cos(mR) * Math.cos(dR);
+      const rCS = Math.cos(p) + Math.cos(q);
+      const fCD = -2 * Math.sin(mR) * Math.sin(dR);
+      const rCD = Math.cos(p) - Math.cos(q);
+
+      const steps = [
+        `Média e semi-diferença: <code>(p + q)/2 = ${n(m)}°</code> e <code>(p − q)/2 = ${n(d)}°</code>.`,
+        `Seno: <code>sen p + sen q = 2·sen((p+q)/2)·cos((p−q)/2) = 2 × ${fmt(Math.sin(mR))} × ${fmt(Math.cos(dR))} = ${fmt(fSS)}</code> (verificação: <code>${fmt(Math.sin(p))} + ${fmt(Math.sin(q))} = ${fmt(rSS)}</code>).`,
+        `Diferença de senos: <code>sen p − sen q = 2·cos((p+q)/2)·sen((p−q)/2) = 2 × ${fmt(Math.cos(mR))} × ${fmt(Math.sin(dR))} = ${fmt(fSD)}</code> (verificação: <code>${fmt(Math.sin(p))} − ${fmt(Math.sin(q))} = ${fmt(rSD)}</code>).`,
+        `Soma de cossenos: <code>cos p + cos q = 2·cos((p+q)/2)·cos((p−q)/2) = 2 × ${fmt(Math.cos(mR))} × ${fmt(Math.cos(dR))} = ${fmt(fCS)}</code> (verificação: <code>${fmt(Math.cos(p))} + ${fmt(Math.cos(q))} = ${fmt(rCS)}</code>).`,
+        `Diferença de cossenos: <code>cos p − cos q = −2·sen((p+q)/2)·sen((p−q)/2) = ${fmt(fCD)}</code> — note o sinal negativo (verificação: <code>${fmt(Math.cos(p))} − ${fmt(Math.cos(q))} = ${fmt(rCD)}</code>).`
+      ];
+
+      let tbl = '<table class="mini-table"><tr><th>expressão</th><th>pelo produto</th><th>direto</th></tr>';
+      tbl += `<tr><td>sen p + sen q</td><td><strong>${fmt(fSS)}</strong></td><td>${fmt(rSS)}</td></tr>`;
+      tbl += `<tr><td>sen p − sen q</td><td><strong>${fmt(fSD)}</strong></td><td>${fmt(rSD)}</td></tr>`;
+      tbl += `<tr><td>cos p + cos q</td><td><strong>${fmt(fCS)}</strong></td><td>${fmt(rCS)}</td></tr>`;
+      tbl += `<tr><td>cos p − cos q</td><td><strong>${fmt(fCD)}</strong></td><td>${fmt(rCD)}</td></tr>`;
+      tbl += '</table>';
+
+      out.innerHTML = tbl + stepsBlock(steps, null);
+      trackAction('Calculou transformação em produto');
+    }
+
+    function calcEq() {
+      const tau = document.getElementById('eq-type').value;
+      const k = parseFloat(document.getElementById('eq-k').value);
+      const out = document.getElementById('res-eq');
+      if (isNaN(k)) { out.innerHTML = 'Digite um valor para k.'; return; }
+
+      const fname = { sen: 'seno', cos: 'cosseno', tan: 'tangente' }[tau];
+
+      if (tau === 'sen' && (k < -1 || k > 1)) {
+        out.innerHTML = 'Digite k entre −1 e 1 (o seno só assume valores nesse intervalo).';
+        return;
+      }
+      if (tau === 'cos' && (k < -1 || k > 1)) {
+        out.innerHTML = 'Digite k entre −1 e 1 (o cosseno só assume valores nesse intervalo).';
+        return;
+      }
+
+      const steps = [];
+      let answer;
+
+      if (tau === 'sen') {
+        const x1p = toDeg(Math.asin(k));
+        const x1 = reduceDeg(x1p);
+        const x2 = reduceDeg(180 - x1p);
+        const unique = Math.abs(x1 - x2) < 1e-9 || Math.abs(Math.abs(x1 - x2) - 360) < 1e-9;
+        const f1 = piFraction(x1), f2 = piFraction(x2);
+        steps.push(`A equação já está isolada: <code>sen(x) = ${n(k)}</code>, com x em graus.`);
+        steps.push(`Valor principal: <code>x = arcsen(${n(k)})</code>: arcsen devolve valores entre −90° e 90° → <code>${fmt(x1p)}°</code>.`);
+        steps.push(`Simetria do seno: <code>sen(180° − x) = sen(x)</code>. Segunda família: <code>180° − ${fmt(x1p)}° = ${fmt(180 - x1p)}°</code>.`);
+        if (unique) {
+          steps.push(`Como k = ±1, as duas famílias coincidem: há uma solução por volta, <code>x = ${fmt(x1)}°</code>.`);
+          steps.push(`Solução geral: <code>x = ${fmt(x1)}° + 360°·k</code> (k inteiro).`);
+          steps.push(`Em radianos: <code>x = ${f1 ? f1 + ' ≈ ' + fmt(toRad(x1)) : fmt(toRad(x1))} + 2kπ</code>.`);
+        } else {
+          steps.push(`Soluções na 1ª volta: <code>x₁ = ${fmt(x1)}°</code> e <code>x₂ = ${fmt(x2)}°</code>.`);
+          steps.push(`Solução geral: <code>x = ${fmt(x1)}° + 360°·k</code> ou <code>x = ${fmt(x2)}° + 360°·k</code> (k inteiro).`);
+          steps.push(`Em radianos: <code>x = ${f1 ? f1 + ' ≈ ' + fmt(toRad(x1)) : fmt(toRad(x1))} + 2kπ</code> ou <code>x = ${f2 ? f2 + ' ≈ ' + fmt(toRad(x2)) : fmt(toRad(x2))} + 2kπ</code>.`);
+        }
+        steps.push(`Verificação: <code>sen(${fmt(x1)}°) = ${fmt(Math.sin(toRad(x1)))}</code> e <code>sen(${fmt(x2)}°) = ${fmt(Math.sin(toRad(x2)))}</code> ≈ ${n(k)} — confere.`);
+        steps.push(`Verificação: <code>sen(${fmt(x1)}°) = ${fmt(Math.sin(toRad(x1)))}</code> e <code>sen(${fmt(x2)}°) = ${fmt(Math.sin(toRad(x2)))}</code> ≈ ${n(k)} — confere.`);
+        answer = unique
+          ? `x = ${fmt(x1)}° + 360°·k | rad: ${f1 ? f1 : fmt(toRad(x1))} + 2kπ`
+          : `x₁ = ${fmt(x1)}°, x₂ = ${fmt(x2)}° | geral: x = ${fmt(x1)}° + 360°·k ou ${fmt(x2)}° + 360°·k`;
+      } else if (tau === 'cos') {
+        const x1 = toDeg(Math.acos(k));
+        const x2 = 360 - x1;
+        const f1 = piFraction(x1), f2 = piFraction(x2);
+        steps.push(`A equação já está isolada: <code>cos(x) = ${n(k)}</code>, com x em graus.`);
+        steps.push(`Valor principal: <code>x = arccos(${n(k)})</code>: arccos devolve valores entre 0° e 180° → <code>${fmt(x1)}°</code>.`);
+        steps.push(`Simetria do cosseno: <code>cos(360° − x) = cos(x)</code>. Segunda família: <code>360° − ${fmt(x1)}° = ${fmt(x2)}°</code>.`);
+        steps.push(`Soluções na 1ª volta: <code>x₁ = ${fmt(x1)}°</code> e <code>x₂ = ${fmt(x2)}°</code>.`);
+        steps.push(`Solução geral: <code>x = ±${fmt(x1)}° + 360°·k</code> (k inteiro).`);
+        steps.push(`Em radianos: <code>x = ±${f1 ? f1 + ' ≈ ' + fmt(toRad(x1)) : fmt(toRad(x1))} + 2kπ</code>.`);
+        steps.push(`Verificação: <code>cos(${fmt(x1)}°) = ${fmt(Math.cos(toRad(x1)))}</code> e <code>cos(${fmt(x2)}°) = ${fmt(Math.cos(toRad(x2)))}</code> ≈ ${n(k)} — confere.`);
+        answer = `x = ±${fmt(x1)}° + 360°·k | rad: ±${f1 ? f1 : fmt(toRad(x1))} + 2kπ`;
+      } else {
+        const x0 = toDeg(Math.atan(k));
+        const f0 = piFraction(x0);
+        steps.push(`A equação já está isolada: <code>tan(x) = ${n(k)}</code>, com x em graus.`);
+        steps.push(`Valor principal: <code>x = arctan(${n(k)})</code>: arctan devolve valores entre −90° e 90° → <code>${fmt(x0)}°</code>.`);
+        steps.push(`Período da tangente: π rad = 180°. Diferente do seno/cosseno, a tangente tem <strong>apenas uma</strong> família de soluções.`);
+        steps.push(`Solução na 1ª volta: <code>x = ${fmt(reduceDeg(x0))}°</code>.`);
+        steps.push(`Solução geral: <code>x = ${fmt(x0)}° + 180°·k</code> (k inteiro).`);
+        steps.push(`Em radianos: <code>x = ${f0 ? f0 + ' ≈ ' + fmt(toRad(x0)) : fmt(toRad(x0))} + kπ</code>.`);
+        steps.push(`Verificação: <code>tan(${fmt(x0)}°) = ${fmt(Math.tan(toRad(x0)))}</code> ≈ ${n(k)} — confere.`);
+        answer = `x = ${fmt(x0)}° + 180°·k | rad: ${f0 ? f0 : fmt(toRad(x0))} + kπ`;
+      }
+
+      out.innerHTML = stepsBlock(steps, answer) +
+        `<p class="explain">sen e cos repetem-se a cada 360° e têm duas famílias por volta (simetrias em relação ao eixo y e ao eixo x, respectivamente). A tangente tem período 180° e uma única família.</p>`;
+      trackAction('Resolveu ' + tau + '(x) = ' + k);
+    }
+
+    function calcCircleGeo() {
+      const r = parseFloat(document.getElementById('geo-r').value);
+      const a = parseFloat(document.getElementById('geo-a').value);
+      const out = document.getElementById('res-geo');
+      if (isNaN(r) || isNaN(a)) { out.innerHTML = 'Preencha o raio e o ângulo central.'; return; }
+      if (r <= 0) { out.innerHTML = 'O raio deve ser maior que zero.'; return; }
+      if (a < 0) { out.innerHTML = 'O ângulo central não pode ser negativo.'; return; }
+
+      const arad = toRad(a);
+      const arcLen = arad * r;
+      const sectorArea = 0.5 * r * r * arad;
+      const chord = 2 * r * Math.sin(arad / 2);
+      const segArea = (r * r / 2) * (arad - Math.sin(arad));
+      const peri = arcLen + 2 * r;
+      const frac = piFraction(a);
+
+      const steps = [
+        `Converta θ para radianos (as fórmulas de arco e setor exigem θ em rad): <code>${n(a)}° × π/180${frac && frac !== '0' ? ' = ' + frac + ' ≈' : ' ='} ${fmt(arad)} rad</code>`,
+        `Comprimento do arco: <code>L = θ · r = ${fmt(arad)} × ${n(r)} ≈ ${fmt(arcLen)}</code>`,
+        `Área do setor circular: <code>S = (r² · θ) / 2 = (${n(r)}² × ${fmt(arad)}) / 2 ≈ ${fmt(sectorArea)}</code>`,
+        `Corda: <code>corda = 2·r·sen(θ/2) = 2 × ${n(r)} × sen(${fmt(a / 2, 2)}°) = ${n(2 * r)} × ${fmt(Math.sin(arad / 2))} ≈ ${fmt(chord)}</code>`,
+        `Área do segmento circular (setor − triângulo): <code>Sseg = (r²/2)·(θ − sen θ) ≈ ${fmt(segArea)}</code>`,
+        `Perímetro do setor: <code>L + 2r = ${fmt(arcLen)} + ${n(2 * r)} ≈ ${fmt(peri)}</code>`,
+        'Verificação (casos extremos): com θ = 360° = 2π, L = 2πr (circunferência) e S = πr² (círculo) — consistente.'
+      ];
+
+      const answer = `L = ${fmt(arcLen)} | setor = ${fmt(sectorArea)} | corda = ${fmt(chord)} | segmento = ${fmt(segArea)} | perímetro do setor = ${fmt(peri)}`;
+      out.innerHTML = stepsBlock(steps, answer) +
+        (a > 360 ? `<p class="note">Atenção: ${n(a)}° equivale a mais de uma volta. O desenho mostra o arco reduzido (${fmt(reduceDeg(a), 1)}°).</p>` : '');
+
+      lastSector = { r: r, a: a };
+      drawSector();
+      trackAction('Calculou medidas do setor circular');
+    }
+
+    function tokenizeExpr(src) {
+      const toks = [];
+      let i = 0;
+      const isAlpha = c => /[a-zA-Z]/.test(c);
+      const isDigit = c => c >= '0' && c <= '9';
+      while (i < src.length) {
+        const c = src[i];
+        if (c === ' ') { i++; continue; }
+        if (isDigit(c) || c === '.') {
+          let j = i;
+          while (j < src.length && (isDigit(src[j]) || src[j] === '.')) j++;
+          const t = src.slice(i, j);
+          const v = parseFloat(t);
+          if (isNaN(v)) throw new Error('Número inválido: " ' + t + ' "');
+          toks.push({ type: 'num', v: v, text: t });
+          i = j;
+          continue;
+        }
+        if (isAlpha(c)) {
+          let j = i;
+          while (j < src.length && isAlpha(src[j])) j++;
+          const name = src.slice(i, j).toLowerCase();
+          toks.push({ type: 'id', name: name, text: src.slice(i, j) });
+          i = j;
+          continue;
+        }
+        if ('+-*/^()'.indexOf(c) !== -1) { toks.push({ type: c, text: c }); i++; continue; }
+        throw new Error('Caractere inválido: " ' + c + ' "');
+      }
+      toks.push({ type: 'eof' });
+      return toks;
+    }
+
+    const FUNC_DEFS = {
+      sen: 'trig', cos: 'trig', tan: 'trig', sec: 'trig', csc: 'trig', cot: 'trig',
+      arcsen: 'inv', asen: 'inv', arcsin: 'inv', arccos: 'inv', acos: 'inv', arctan: 'inv', atan: 'inv',
+      sqrt: 'sqrt', raiz: 'sqrt', abs: 'abs', ln: 'ln', log: 'log', exp: 'exp'
+    };
+
+    function parseExpression(src) {
+      const toks = tokenizeExpr(src);
+      let pos = 0;
+      const peek = () => toks[pos];
+      const next = () => toks[pos++];
+
+      function parseExpr() {
+        let node = parseTerm();
+        while (peek().type === '+' || peek().type === '-') {
+          const op = next().type;
+          const r = parseTerm();
+          node = { type: 'bin', op: op, l: node, r: r };
+        }
+        return node;
+      }
+      function parseTerm() {
+        let node = parseUnary();
+        while (peek().type === '*' || peek().type === '/') {
+          const op = next().type;
+          const r = parseUnary();
+          node = { type: 'bin', op: op, l: node, r: r };
+        }
+        return node;
+      }
+      function parseUnary() {
+        const t = peek();
+        if (t.type === '-' || t.type === '+') {
+          next();
+          const c = parseUnary();
+          return t.type === '-' ? { type: 'neg', c: c } : c;
+        }
+        return parsePower();
+      }
+      function parsePower() {
+        const base = parsePrimary();
+        if (peek().type === '^') {
+          next();
+          const e = parseUnary();
+          return { type: 'bin', op: '^', l: base, r: e };
+        }
+        return base;
+      }
+      function parsePrimary() {
+        const t = next();
+        if (t.type === 'num') return { type: 'num', v: t.v, text: t.text };
+        if (t.type === '(') {
+          const e = parseExpr();
+          if (next().type !== ')') throw new Error('Faltou o parentêse que fecha: " ) ".');
+          const w = { type: 'paren', c: e };
+          return w;
+        }
+        if (t.type === 'id') {
+          const name = t.name;
+          if (name === 'pi') return { type: 'num', v: Math.PI, text: 'π' };
+          if (name === 'e') return { type: 'num', v: Math.E, text: 'e' };
+          if (FUNC_DEFS[name]) {
+            if (peek().type !== '(') throw new Error('Função "' + name + '" precisa de parênteses: ' + name + "(..." + ')');
+            next();
+            const arg = parseExpr();
+            if (next().type !== ')') throw new Error('Faltou " ) " na função ' + name + '.');
+            return { type: 'fun', name: name, arg: arg };
+          }
+          throw new Error('Nome desconhecido: "' + t.text + '". Use sen, cos, tan, sec, csc, cot, arcsen, arccos, arctan, sqrt, abs, ln, log, exp, pi ou e.');
+        }
+        throw new Error('Esperava um número, uma função ou "(". Encontrou "' + (t.text || t.type) + '".');
+      }
+
+      const node = parseExpr();
+      if (peek().type !== 'eof') throw new Error('Sobra de conteúdo após o fim da expressão.');
+      annotate(node);
+      return node;
+    }
+
+    function annotate(node) {
+      if (node.type === 'fun') {
+        annotate(node.arg);
+        node.text = node.name + '(' + node.arg.text + ')';
+      } else if (node.type === 'paren') {
+        annotate(node.c);
+        node.text = '(' + node.c.text + ')';
+      } else if (node.type === 'bin') {
+        annotate(node.l); annotate(node.r);
+        node.text = node.l.text + node.op + node.r.text;
+      } else if (node.type === 'neg') {
+        annotate(node.c);
+        node.text = '−' + node.c.text;
+      } else {
+        node.text = node.text || String(node.v);
+      }
+    }
+
+    function fmtShow(v) {
+      if (Math.abs(v) < 1e-10) return '0';
+      const r = Math.round(v);
+      if (Math.abs(v - r) < 1e-9) return String(r);
+      return fmt(v);
+    }
+
+    function argFmt(node) {
+      if (node.type === 'bin' || node.type === 'neg' || node.type === 'paren' || node.type === 'fun') {
+        return '(' + node.text + ')';
+      }
+      return node.text;
+    }
+
+    function evalNode(node, steps, degreesMode) {
+      if (node.val !== undefined) return node.val;
+      if (node.type === 'num') { node.val = node.v; return node.v; }
+
+      if (node.type === 'paren') {
+        node.val = evalNode(node.c, steps, degreesMode);
+        return node.val;
+      }
+
+      if (node.type === 'neg') {
+        const v = evalNode(node.c, steps, degreesMode);
+        node.val = -v;
+        steps.push(`Sinal negativo: −(${node.c.text} = ${fmtShow(v)}) = ${fmtShow(node.val)}`);
+        return node.val;
+      }
+
+      if (node.type === 'bin') {
+        const lv = evalNode(node.l, steps, degreesMode);
+        const rv = evalNode(node.r, steps, degreesMode);
+        let res;
+        if (node.op === '+') res = lv + rv;
+        else if (node.op === '-') res = lv - rv;
+        else if (node.op === '*') res = lv * rv;
+        else if (node.op === '/') {
+          if (Math.abs(rv) < 1e-12) throw new Error('Divisão por zero em "' + node.r.text + '".');
+          res = lv / rv;
+        } else if (node.op === '^') {
+          res = Math.pow(lv, rv);
+          if (Number.isNaN(res)) throw new Error('Potência inválida em "' + node.text + '" (base negativa com expoente fracionário?).');
+        }
+        steps.push(`${fmtShow(lv)} ${node.op} ${fmtShow(rv)} = ${fmtShow(res)}`);
+        node.val = res;
+        return res;
+      }
+
+      if (node.type === 'fun') {
+        const argV = evalNode(node.arg, steps, degreesMode);
+        const name = node.name;
+        let res;
+        if (name === 'sqrt' || name === 'raiz') {
+          if (argV < 0) throw new Error('Raiz quadrada de número negativo: "' + node.arg.text + '".');
+          res = Math.sqrt(argV);
+          steps.push(`√(${node.arg.text} = ${fmtShow(argV)}) = ${fmtShow(res)}`);
+        } else if (name === 'abs') {
+          res = Math.abs(argV);
+          steps.push(`|${node.arg.text}| = ${fmtShow(res)}`);
+        } else if (name === 'ln') {
+          res = Math.log(argV);
+          steps.push(`ln(${node.arg.text}) = ${fmtShow(res)}`);
+        } else if (name === 'log') {
+          res = Math.log10(argV);
+          steps.push(`log(${node.arg.text}) = ${fmtShow(res)}`);
+        } else if (name === 'exp') {
+          res = Math.exp(argV);
+          steps.push(`e^(${node.arg.text}) = ${fmtShow(res)}`);
+        } else if (FUNC_DEFS[name] === 'trig') {
+          const rad = toRad(argV);
+          let fv, errT;
+          if (name === 'sen') { fv = Math.sin(rad); errT = name + '(' + node.arg.text + ')'; }
+          else if (name === 'cos') { fv = Math.cos(rad); errT = name + '(' + node.arg.text + ')'; }
+          else if (name === 'tan') {
+            if (Math.abs(Math.cos(rad)) < 1e-12) throw new Error('tan(' + node.arg.text + '°) não está definida (cos = 0).');
+            fv = Math.tan(rad);
+          } else if (name === 'sec') {
+            if (Math.abs(Math.cos(rad)) < 1e-12) throw new Error('sec(' + node.arg.text + '°) não está definida (cos = 0).');
+            fv = 1 / Math.cos(rad);
+          } else if (name === 'csc') {
+            if (Math.abs(Math.sin(rad)) < 1e-12) throw new Error('csc(' + node.arg.text + '°) não está definida (sen = 0).');
+            fv = 1 / Math.sin(rad);
+          } else {
+            if (Math.abs(Math.sin(rad)) < 1e-12) throw new Error('cot(' + node.arg.text + '°) não está definida (sen = 0).');
+            fv = Math.cos(rad) / Math.sin(rad);
+          }
+          const exact = Math.abs(Math.round(argV) - argV) < 1e-9 ? exactOf(argV) : null;
+          const exactStr = exact && exact[({ sen: 'sen', cos: 'cos', tan: 'tan', sec: 'sec', csc: 'csc', cot: 'cot' })[name]]
+            ? ' (= ' + exact[({ sen: 'sen', cos: 'cos', tan: 'tan', sec: 'sec', csc: 'csc', cot: 'cot' })[name]] + ' exato)'
+            : '';
+          steps.push(`${name}(${argFmt(node.arg)}°) → converte em radiano: ${argFmt(node.arg).replace(/^\(|\)$/g, '')} × π/180 = ${fmtShow(rad)} rad`);
+          steps.push(`${name}(${fmtShow(rad)}) = ${fmtShow(fv)}${exactStr}`);
+          res = fv;
+        } else if (FUNC_DEFS[name] === 'inv') {
+          if (argV < -1 || argV > 1) throw new Error(name + '(' + node.arg.text + ') exige argumento entre −1 e 1.');
+          if (name.startsWith('arcsen') || name === 'asen' || name === 'arcsin') res = toDeg(Math.asin(argV));
+          else if (name.startsWith('arccos') || name === 'acos') res = toDeg(Math.acos(argV));
+          else res = toDeg(Math.atan(argV));
+          const frac = piFraction(res);
+          steps.push(`${name}(${node.arg.text}) = ${fmtShow(res)}°` + (frac && frac !== '0' ? ` (${frac} = exato)` : ''));
+        }
+        node.val = res;
+        return res;
+      }
+
+      throw new Error('Nó de expressão não reconhecido.');
+    }
+
+    function fillRes(txt) {
+      document.getElementById('res-input').value = txt;
+      solveExpression();
+    }
+
+    function solveExpression() {
+      const out = document.getElementById('res-out');
+      const src = document.getElementById('res-input').value.trim();
+      if (!src) { out.innerHTML = 'Escreva uma expressão para resolver.'; return; }
+
+      try {
+        const node = parseExpression(src);
+        const steps = [];
+        const value = evalNode(node, steps, true);
+
+        const exTxt = Math.abs(value - Math.round(value)) < 1e-9
+          ? '<strong>' + fmtShow(value) + '</strong>'
+          : '<strong>' + fmt(value) + '</strong>';
+
+        let h = `<div class="steps-title">Expressão digitada</div>
+          <div style="font-family:ui-monospace,Menlo,monospace;font-size:1rem;margin-bottom:8px;">${sanitize(src)}</div>
+          <div class="steps-title">Resolução passo a passo</div><ol>`;
+        steps.forEach(s => { h += '<li>' + s + '</li>'; });
+        h += '</ol>';
+        h += `<div class="answer"><strong>Resultado:</strong> ${sanitize(src)} = ${exTxt}</div>`;
+        h += `<p class="explain">Funções trigonométricas interpretam o argumento em <strong>graus</strong> (ex.: <code>sen(90) = 1</code>). Inversas retornam graus (ex.: <code>arcsen(1)</code> = 90°). Use <code>pi</code> para π e <code>*</code> para multiplicar.</p>`;
+        out.innerHTML = h;
+      } catch (e) {
+        out.innerHTML = `<div style="color:#dc2626;font-weight:600;">Não consegui resolver a expressão:</div>
+          <div style="margin-top:6px;">${sanitize(e.message || e)}</div>
+          <p class="explain">Confira os parênteses e o uso de <code>*</code> para multiplicações. Ex.: <code>2 * sen(30) * cos(60)</code>.</p>`;
+      }
+    }
+
     function initCanvas() {
       drawCircle();
       drawWave();
       drawRightTriangle();
       drawLawTriangle();
       drawSector();
+      drawMiniArc();
+      drawSohTriangle();
+      drawPitTriangle();
     }
 
-    function drawAllCharts() {
-      initCanvas();
-    }
+    function drawAllCharts() { initCanvas(); }
 
     let resizeTimer = null;
     window.addEventListener('resize', function () {
@@ -1756,68 +2467,131 @@
       resizeTimer = setTimeout(drawAllCharts, 150);
     });
 
-    initCanvas();
+    function makeCanvasStream(renderFn) {
+      const c = document.createElement('canvas');
+      c.width = 720; c.height = 404;
+      const ctx = c.getContext('2d');
+      const st = c.captureStream(5);
+      if (renderFn) {
+        const draw = function () { renderFn(ctx); };
+        draw();
+        st.__timer = setInterval(draw, 200);
+      }
+      return st;
+    }
+
+    function nameCardStream(name) {
+      return makeCanvasStream(function (ctx) {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 720, 404);
+        ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 5; ctx.strokeRect(8, 8, 704, 388);
+        ctx.fillStyle = '#93c5fd'; ctx.font = '600 26px Inter, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('TRIGONO — MODO OBSERVADOR', 48, 62);
+        ctx.fillStyle = '#ffffff'; ctx.font = '700 46px Inter, sans-serif';
+        ctx.fillText((currentUser || 'Aluno').slice(0, 26), 48, 150);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '500 22px Inter, sans-serif';
+        ctx.fillText('Sem compartilhamento de tela ativo.', 48, 216);
+        ctx.fillText('O aluno escolheu continuar sem transmitir.', 48, 248);
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = '#334155'; ctx.font = '600 18px Inter, sans-serif';
+        ctx.fillText('Painel do Professor • acompanhamento da turma', 48, 360);
+        ctx.globalAlpha = 1;
+      });
+    }
+
+    function teacherSideStream() {
+      return makeCanvasStream(function (ctx) {
+        ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, 720, 404);
+        ctx.fillStyle = '#d1d5db'; ctx.font = '600 28px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Painel do Professor (Trigono)', 360, 190);
+        ctx.font = '500 18px Inter, sans-serif';
+        ctx.fillStyle = '#6b7280';
+        ctx.fillText('Enviando pedido de transmissão...', 360, 230);
+      });
+    }
+
+    function setupPeer(getStream) {
+      peer = new Peer();
+      peer.on('open', function (id) {
+        peerId = id;
+        registerStudentOnServer(currentUser, peerId);
+        trackAction(isObserver ? 'Entrou em modo observador' : 'Iniciou a transmissão de tela com sucesso');
+      });
+      peer.on('call', function (call) {
+        const s = (localStream && !isObserver) ? localStream : nameCardStream(currentUser);
+        call.answer(s);
+      });
+      peer.on('error', function () {});
+    }
 
     async function startMonitoring() {
       const name = document.getElementById('student-name').value.trim();
-      if (!name) {
-        alert("Por favor, digite seu nome para continuar.");
-        return;
-      }
-
+      if (!name) { alert('Por favor, digite seu nome para continuar.'); return; }
       try {
         localStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
-        currentUser = name;
-        document.getElementById('lock-screen').style.display = 'none';
-
-        localStream.getVideoTracks()[0].onended = () => {
-          alert("O compartilhamento de tela foi encerrado. O sistema foi bloqueado.");
-          location.reload();
-        };
-
-        peer = new Peer();
-
-        peer.on('open', (id) => {
-          peerId = id;
-          registerStudentOnServer(currentUser, peerId);
-          trackAction("Iniciou a transmissão de tela com sucesso");
-        });
-
-        peer.on('call', (call) => {
-          call.answer(localStream);
-        });
-
-        initCanvas();
       } catch (err) {
-        alert("Você precisa permitir o compartilhamento de tela para usar o sistema.");
+        alert('Compartilhamento recusado ou indisponível. Você está entrando como observador — o professor verá seu cartão de identificação.');
+        continueAsObserver();
+        return;
       }
+      currentUser = name;
+      isObserver = false;
+      document.getElementById('lock-screen').style.display = 'none';
+
+      localStream.getVideoTracks()[0].onended = function () {
+        alert('O compartilhamento de tela foi encerrado. Atualizando o sistema...');
+        location.reload();
+      };
+
+      if (peer) { peer.destroy(); peer = null; }
+      setupPeer();
+      window.setTimeout(function () { initCanvas(); }, 50);
+    }
+
+    function continueAsObserver() {
+      const name = document.getElementById('student-name').value.trim();
+      if (!name) { alert('Por favor, digite seu nome para entrar como observador.'); return; }
+      currentUser = name;
+      isObserver = true;
+      localStream = null;
+      document.getElementById('lock-screen').style.display = 'none';
+      if (!peer) setupPeer();
+      else {
+        peer.destroy();
+        setupPeer();
+      }
+      trackAction('Entrou em modo observador');
+      initCanvas();
+    }
+
+    function localLog(payload) {
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(SESSION_KEY) || '[]'); } catch (e) { logs = []; }
+      logs.unshift(payload);
+      if (logs.length > 200) logs.pop();
+      localStorage.setItem(SESSION_KEY, JSON.stringify(logs));
+    }
+
+    function readLocalLogs() {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || '[]'); } catch (e) { return []; }
     }
 
     async function registerStudentOnServer(name, pId) {
+      if (!name) return;
       const payload = {
         student: name,
         peerId: pId,
         timestamp: new Date().toLocaleTimeString('pt-BR'),
-        action: "Conectou à sala de aula",
+        action: 'Conectou à sala de aula',
         date: new Date().toISOString()
       };
-
+      localLog(payload);
       try {
         await fetch('https://jsonblob.com/api/jsonBlob/1234567890123456789', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {
-        saveLocalFallback(payload);
-      }
-    }
-
-    function saveLocalFallback(payload) {
-      let logs = JSON.parse(localStorage.getItem('trigono_global_logs') || '[]');
-      logs.unshift(payload);
-      if (logs.length > 200) logs.pop();
-      localStorage.setItem('trigono_global_logs', JSON.stringify(logs));
+          body: JSON.stringify([payload])
+        }).catch(function () {});
+      } catch (e) {}
     }
 
     async function trackAction(actionText) {
@@ -1829,16 +2603,14 @@
         action: actionText,
         date: new Date().toISOString()
       };
-
+      localLog(payload);
       try {
         await fetch('https://jsonblob.com/api/jsonBlob/1234567890123456789', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {
-        saveLocalFallback(payload);
-      }
+          body: JSON.stringify([payload])
+        }).catch(function () {});
+      } catch (e) {}
     }
 
     function toggleAdminModal() {
@@ -1849,72 +2621,66 @@
     function loginAdmin() {
       const u = document.getElementById('admin-user').value;
       const p = document.getElementById('admin-pass').value;
-
-      if (u === "administrator" && p === "$uportE99") {
+      if (u === 'administrator' && p === '$uportE99') {
         document.getElementById('admin-login').style.display = 'none';
         document.getElementById('admin-content').style.display = 'block';
         isTeacher = true;
-
-        if(!peer) {
-          peer = new Peer();
+        if (!peer) {
+          teacherDummy = teacherSideStream();
+          setupPeer(function () { return teacherDummy; });
         }
-
         fetchServerLogs();
-        setInterval(fetchServerLogs, 3000);
+        setInterval(fetchServerLogs, 2500);
       } else {
-        alert("Dados de acesso incorretos.");
+        alert('Dados de acesso incorretos.');
       }
     }
 
     async function fetchServerLogs() {
-      let logs = [];
+      let logs = readLocalLogs();
       try {
-        const response = await fetch('https://jsonblob.com/api/jsonBlob/1234567890123456789');
-        if(response.ok) {
-          logs = await response.json();
-        } else {
-          logs = JSON.parse(localStorage.getItem('trigono_global_logs') || '[]');
+        const response = await fetch('https://jsonblob.com/api/jsonBlob/1234567890123456789').catch(function () {});
+        if (response && response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data.length) logs = data.concat(logs);
         }
-      } catch (e) {
-        logs = JSON.parse(localStorage.getItem('trigono_global_logs') || '[]');
-      }
-
+      } catch (e) {}
       updateAdminUI(logs);
     }
 
     function updateAdminUI(logs) {
       const logsTable = document.getElementById('logs-table');
       const screensContainer = document.getElementById('screens-container');
-
       if (!logsTable) return;
 
       logsTable.innerHTML = '';
       const uniqueStudents = {};
-
-      logs.forEach(l => {
+      logs.forEach(function (l) {
         logsTable.innerHTML += `<tr>
           <td><strong>${sanitize(l.student || 'Aluno')}</strong></td>
           <td><small>${sanitize(l.peerId || 'Aguardando')}</small></td>
-          <td>${l.timestamp}</td>
+          <td>${l.timestamp || ''}</td>
           <td>${sanitize(l.action)}</td>
         </tr>`;
-
         if (l.peerId && l.student && !uniqueStudents[l.peerId]) {
           uniqueStudents[l.peerId] = l.student;
         }
       });
 
-      Object.keys(uniqueStudents).forEach(pId => {
-        if (!document.getElementById(`card-${pId}`)) {
+      Object.keys(uniqueStudents).forEach(function (pId) {
+        if (!document.getElementById('card-' + pId)) {
           const card = document.createElement('div');
           card.className = 'student-card';
-          card.id = `card-${pId}`;
-          card.innerHTML = `
-            <strong>${sanitize(uniqueStudents[pId])}</strong>
-            <video id="video-${pId}" autoplay playsinline muted></video>
-          `;
+          card.id = 'card-' + pId;
+          card.innerHTML = `<div class="sc-head">
+              <strong>${sanitize(uniqueStudents[pId])}</strong>
+              <span class="badge badge-warn">conectando…</span>
+            </div>
+            <div class="vid-slot">
+              <span class="sig-msg">Aguardando sinal da transmissão…<br>compartilhe a tela para aparecer aqui.</span>
+              <video id="video-${pId}" autoplay playsinline></video>
+            </div>`;
           screensContainer.appendChild(card);
-
           connectToStudentScreen(pId);
         }
       });
@@ -1922,30 +2688,43 @@
 
     function connectToStudentScreen(remotePeerId) {
       if (!peer || activeCalls[remotePeerId]) return;
-
-      const call = peer.call(remotePeerId, null);
-      if(call) {
-        activeCalls[remotePeerId] = call;
-        call.on('stream', (remoteStream) => {
-          const videoElem = document.getElementById(`video-${remotePeerId}`);
-          if (videoElem) {
-            videoElem.srcObject = remoteStream;
-          }
-        });
+      const stream = teacherDummy || teacherSideStream();
+      let call;
+      try {
+        call = peer.call(remotePeerId, stream);
+      } catch (e) {
+        return;
       }
+      if (!call) return;
+      activeCalls[remotePeerId] = call;
+      const badge = document.querySelector('#card-' + remotePeerId + ' .badge');
+      call.on('stream', function (remoteStream) {
+        const videoElem = document.getElementById('video-' + remotePeerId);
+        if (videoElem) { videoElem.srcObject = remoteStream; }
+        const msg = document.querySelector('#card-' + remotePeerId + ' .sig-msg');
+        if (msg) msg.style.display = 'none';
+        if (badge) {
+          badge.textContent = 'AO VIVO';
+          badge.className = 'badge badge-live';
+        }
+      });
+      call.on('error', function () {
+        if (badge) { badge.textContent = 'sem sinal'; badge.className = 'badge badge-warn'; }
+      });
     }
 
     function clearServerData() {
-      localStorage.removeItem('trigono_global_logs');
-      document.getElementById('logs-table').innerHTML = '';
-      document.getElementById('screens-container').innerHTML = '';
+      localStorage.removeItem(SESSION_KEY);
+      const tbl = document.getElementById('logs-table');
+      const cnt = document.getElementById('screens-container');
+      if (tbl) tbl.innerHTML = '';
+      if (cnt) cnt.innerHTML = '';
       activeCalls = {};
-      alert("Os dados de acesso da sessão foram limpos.");
+      alert('Os dados de acesso da sessão foram limpos.');
     }
 
-    function sanitize(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
-    }
+    buildNotableTable();
+    initCanvas();
   </script>
 </body>
 </html>
